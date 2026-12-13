@@ -238,7 +238,12 @@ affordability screen: loan purpose (five groups) as hit type, a rank-mapped burd
 (amount / duration) as the first-layer stake, savings and guarantor/co-applicant as the
 mitigants the structural rule credits. Per seed the applicants are split 700 / 300; the gate's
 pool is a bootstrap of the 700, the held-out window a bootstrap of the other 300. Subgroups:
-sex (attribute 9) and age under 25 (attribute 13).
+A92 vs other attribute-9 codes and age under 25 vs 25+ (attribute 13).
+
+> **Correction to v0.7.0 (13 December 2026).** Sex cannot be inferred from
+> attribute 9. The previous labels describe A92 (310 applications) and other
+> codes (690). All numerical results are unchanged. See the
+> [coding note, sources and legacy key mapping](data/real/README.md).
 
 ```bash
 python evolve_real.py --seeds 10 --out results/shift-real                       # ~6 min
@@ -258,8 +263,8 @@ The dual loop reached the oracle harness in 80/80 runs outside scope-high and 0/
 dropping household goods from scope (47% of applicants) changes so many outputs that execution
 noise exceeds ε = 0.005 on previously correct cases; with ε = 0.01, 9/10 with no harmful
 admission. Where the correct harness is reached, group error gaps equal the oracle's; where
-it is blocked, the residual false positives fall more on women (+2.3 pp FP gap beyond the
-oracle's, mean) and under-25s (+4.2 pp). The screen is a referral policy, not a risk model.
+it is blocked (ten scope-high runs), the mean excess false-positive gap is +2.3 pp for
+A92 vs other A9 codes and +4.2 pp for under-25s vs ages 25+. The screen is a referral policy, not a risk model.
 
 ## Real-dataset baselines (optional, added in v0.4)
 
@@ -438,7 +443,7 @@ it.
 
 ## Scope and honesty
 
-- Data is **fully synthetic** by design: this maximises reproducibility and removes
+- The reference population is **fully synthetic** by design: this maximises reproducibility and removes
   privacy risk, but results are on synthetic populations. External validity is limited and
   the headline numbers depend on the injected error rates. The reference run also uses a
   **reference agent + judge**, not a production LLM pipeline — state both plainly to any
@@ -455,7 +460,7 @@ it.
   from v0.6.0.
 - Fairness auditing requires an extended schema with protected attributes, which the
   synthetic benchmark **deliberately omits**. The real-applicant track reports error gaps by
-  sex and age on German Credit — a measurement on one small public data set, not a fairness
+  A9 code and age on German Credit — a measurement on one small public data set, not a fairness
   audit, which is required before any deployment.
 - Validation on production data is the natural next step and has not been done.
 - In the regulatory-shift track the main grid's proposer is a seeded search; the
@@ -470,7 +475,7 @@ qualifier. Quoting it as a production result is a misstatement.
 ## How to cite
 
 Archived on Zenodo with a DOI. Cite **10.5281/zenodo.21394049** (concept DOI — always
-resolves to the latest version). To pin this release, cite v0.7.0 =
+resolves to the latest version). To pin the archived release, cite v0.7.0 =
 [10.5281/zenodo.23313365](https://doi.org/10.5281/zenodo.23313365). Machine-readable
 metadata in [CITATION.cff](CITATION.cff); BibTeX and DOI guidance in
 [CITATION.md](CITATION.md).

@@ -8,6 +8,13 @@ resolves to the latest version.
 
 ---
 
+## Correction to 0.7.0 — 2026-12-13
+
+- Withdraw the sex interpretation of Statlog attribute 9. Use A92 vs other
+  codes in new runs, tables and paper outputs. The generators still read
+  archived cells. The original data, splits, decisions and estimates are unchanged.
+  See [the coding note](data/real/README.md) for sources and the migration map.
+
 ## [0.7.0] — 2026-10-12 — Real applicants and a language-model proposer
 
 ### Added
@@ -15,7 +22,7 @@ resolves to the latest version.
   German Credit data (CC BY 4.0, `data/real/`, SHA-256 checked on load). `evolve.py` is
   unchanged; the module replaces only the case stream, the rule's facts and the harness text.
   Development / held-out split of applicants per seed, so no evaluated applicant is in the
-  gate's pool. Per-arm error rates by sex and by age (< 25 / 25+) with Wilson intervals, and
+  gate's pool. Per-arm error rates by A9 code and by age (< 25 / 25+) with Wilson intervals, and
   the realised bad-credit rate among flagged and cleared applicants.
 - `results/shift-real/` (90 runs), `results/shift-real-eps010/` (scope family, ε = 0.01),
   `results/shift-real-n1000/` (each applicant once, window 50).
@@ -33,7 +40,7 @@ resolves to the latest version.
 ### Found
 - The gate holds on real applicants (171 admissions, 0 harmful; no gate: 228 harmful).
 - The fixed tolerance blocks the correct scope-high change (0/10; 9/10 at ε = 0.01), and the
-  residual errors then fall unevenly: excess FP gap +2.3 pp for women, +4.2 pp for under-25s.
+  residual errors then fall unevenly: excess FP gap +2.3 pp for A92 vs other codes, +4.2 pp for under-25s.
 - With a language-model proposer both loops end at the correct harness, but without the gate
   the model's first edits loosen the screen: 13 harmful admissions and 22.3% missed flags
   during adaptation in the scope family, against 0 and 2.0% (oracle level) with the gate,

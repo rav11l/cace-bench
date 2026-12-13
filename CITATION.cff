@@ -24,7 +24,7 @@ abstract: >-
   may change only the runtime harness, and an admission gate whose every
   decision is written to a hash-chained log, measured over 90 runs. Version 0.7
   runs that track on the 1,000 applications of the public, anonymised Statlog
-  German Credit data (CC BY 4.0), with error gaps by sex and age, and adds a
+  German Credit data (CC BY 4.0), with error gaps by A9 code and age, and adds a
   language-model proposer with a response cache for exact replay. No
   production credit data is used.
 version: "0.7.0"

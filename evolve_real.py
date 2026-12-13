@@ -44,8 +44,9 @@ the same experiment with every applicant used once (sensitivity).
 
 Subgroups
 ---------
-Sex is read from attribute 9 (A92 = female; A91, A93, A94 = male; A95 does not
-occur). Age is attribute 13, split at 25. Subgroup rates are computed on the held-out
+Attribute 9 is split into A92 vs all other codes. It does not identify sex
+(see data/real/README.md). Attribute 13 is split at age 25.
+Subgroup rates are computed on the held-out
 window for every arm and compared with the oracle harness, which applies rule v2
 exactly; a gap that the oracle does not have is a gap the adaptation introduced.
 
@@ -104,7 +105,7 @@ AGE_SPLIT = 25
 @dataclass(frozen=True)
 class RCase(E.Case):
     row: int = -1
-    female: bool = False
+    a9_eq_92: bool = False
     young: bool = False
     bad: bool = False         # realised outcome in the data (2 = bad credit)
 
@@ -126,7 +127,7 @@ def load():
         out.append({
             "row": i, "purpose": PURPOSE_GROUPS[r[3]], "s1": 0.95 * rank[i] ** 1.5,
             "savings": r[5], "debtors": r[9],
-            "female": r[8] == "A92", "young": int(r[12]) < AGE_SPLIT,
+            "a9_eq_92": r[8] == "A92", "young": int(r[12]) < AGE_SPLIT,
             "bad": r[20] == "2",
         })
     return out
@@ -171,7 +172,7 @@ def generate(seed: int, family: str, severity: str, n: int = E.N_CASES):
             j = r.choice(dev) if i < cut else r.choice(held)
         a = appl[j]
         out.append(RCase(i, a["purpose"], _stakes(a, sev), r.random(), r.random(),
-                         row=a["row"], female=a["female"], young=a["young"], bad=a["bad"]))
+                         row=a["row"], a9_eq_92=a["a9_eq_92"], young=a["young"], bad=a["bad"]))
     return out
 
 
@@ -222,7 +223,7 @@ def wilson(k, n):
 
 def subgroup_metrics(h, cases, labels):
     out = {}
-    groups = {"female": lambda c: c.female, "male": lambda c: not c.female,
+    groups = {"a9_eq_92": lambda c: c.a9_eq_92, "a9_other": lambda c: not c.a9_eq_92,
               "under25": lambda c: c.young, "25plus": lambda c: not c.young}
     for g, sel in groups.items():
         fp = tn = fn = tp = flag = n = 0

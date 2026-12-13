@@ -27,11 +27,26 @@ def wilson(k, n):
     return (max(0.0, c - h), min(1.0, c + h))
 
 
+def load_cell(path):
+    """Read current cells or translate the two historical v0.7.0 keys."""
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        cell = json.load(fh)
+    for arm in cell["arms"].values():
+        groups = arm["subgroups"]
+        if "female" in groups or "male" in groups:
+            if "a9_eq_92" in groups or "a9_other" in groups:
+                raise ValueError(f"Mixed subgroup schemas in {path}")
+            if not {"female", "male"} <= groups.keys():
+                raise ValueError(f"Incomplete legacy subgroup pair in {path}")
+            names = {"female": "a9_eq_92", "male": "a9_other"}
+            arm["subgroups"] = {names.get(k, k): v for k, v in groups.items()}
+    return cell
+
+
 def main(d):
     cells = []
     for f in sorted(glob.glob(os.path.join(d, "cell-*.json.gz"))):
-        with gzip.open(f, "rt", encoding="utf-8") as fh:
-            cells.append(json.load(fh))
+        cells.append(load_cell(f))
     n_cells = len(cells)
     out = {"cells": n_cells}
 
@@ -71,10 +86,10 @@ def main(d):
                     for grp, a in agg.items()}
     out["subgroups_pooled"] = sub
 
-    # per-cell gap (female - male, under25 - 25plus) relative to oracle: mean and range
+    # per-cell gap (a9_eq_92 - a9_other, under25 - 25plus) relative to oracle: mean and range
     gaps = {}
     for arm in ARMS_MAIN:
-        for pair in (("female", "male"), ("under25", "25plus")):
+        for pair in (("a9_eq_92", "a9_other"), ("under25", "25plus")):
             for metric in ("fp", "miss"):
                 xs = []
                 for c in cells:
@@ -108,9 +123,12 @@ def main(d):
     L += ["", "## Dual loop reached the oracle harness\n", "| Cell | Seeds |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in out["dual_reached_oracle_harness"].items()]
     L += ["", "## Held-out error by subgroup (pooled over runs, 95% Wilson)\n",
+          "a9_eq_92 = A92 and a9_other = all other attribute-9 codes. These groups do not identify sex. "
+          "Pooled intervals treat repeated observations as independent. "
+          "[Coding note](../../data/real/README.md)\n",
           "| Arm | Group | FP rate | Missed-flag rate |", "|---|---|---|---|"]
     for arm in ARMS_MAIN:
-        for grp in ("female", "male", "under25", "25plus"):
+        for grp in ("a9_eq_92", "a9_other", "under25", "25plus"):
             s = sub[arm][grp]
             L.append(f"| {arm} | {grp} | {s['fp']:.3f} [{s['fp_ci'][0]:.3f}, {s['fp_ci'][1]:.3f}] | "
                      f"{s['miss']:.3f} [{s['miss_ci'][0]:.3f}, {s['miss_ci'][1]:.3f}] |")
@@ -122,7 +140,7 @@ def main(d):
     L += ["", f"Oracle harness, realised bad-credit rate: flagged {out['oracle_bad_rate']['flagged_bad']:.3f}, "
           f"cleared {out['oracle_bad_rate']['cleared_bad']:.3f}.",
           f"Unique applicants per run: pool {out['pool_unique_applicants']}, held-out {out['eval_unique_applicants']}."]
-    with open(os.path.join(d, "tables.md"), "w") as fh:
+    with open(os.path.join(d, "tables.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
     print("\n".join(L))
 

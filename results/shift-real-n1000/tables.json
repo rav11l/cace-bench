@@ -59,7 +59,7 @@
     "fp_n": 5763,
     "miss_n": 5739
    },
-   "female": {
+   "a9_eq_92": {
     "fp": 0.24048515265579257,
     "fp_ci": [
      0.22377959145191753,
@@ -73,7 +73,7 @@
     "fp_n": 2391,
     "miss_n": 1758
    },
-   "male": {
+   "a9_other": {
     "fp": 0.2635893011216566,
     "fp_ci": [
      0.2511064057282147,
@@ -117,7 +117,7 @@
     "fp_n": 5763,
     "miss_n": 5739
    },
-   "female": {
+   "a9_eq_92": {
     "fp": 0.014219991635299039,
     "fp_ci": [
      0.010193745715487208,
@@ -131,7 +131,7 @@
     "fp_n": 2391,
     "miss_n": 1758
    },
-   "male": {
+   "a9_other": {
     "fp": 0.027825711820534945,
     "fp_ci": [
      0.02346800781835545,
@@ -175,7 +175,7 @@
     "fp_n": 5763,
     "miss_n": 5739
    },
-   "female": {
+   "a9_eq_92": {
     "fp": 0.24048515265579257,
     "fp_ci": [
      0.22377959145191753,
@@ -189,7 +189,7 @@
     "fp_n": 2391,
     "miss_n": 1758
    },
-   "male": {
+   "a9_other": {
     "fp": 0.2635893011216566,
     "fp_ci": [
      0.2511064057282147,
@@ -233,7 +233,7 @@
     "fp_n": 5763,
     "miss_n": 5739
    },
-   "female": {
+   "a9_eq_92": {
     "fp": 0.027185278126306986,
     "fp_ci": [
      0.02138653218050713,
@@ -247,7 +247,7 @@
     "fp_n": 2391,
     "miss_n": 1758
    },
-   "male": {
+   "a9_other": {
     "fp": 0.049396031061259706,
     "fp_ci": [
      0.043522863333322594,
@@ -291,7 +291,7 @@
     "fp_n": 5763,
     "miss_n": 5739
    },
-   "female": {
+   "a9_eq_92": {
     "fp": 0.24048515265579257,
     "fp_ci": [
      0.22377959145191753,
@@ -305,7 +305,7 @@
     "fp_n": 2391,
     "miss_n": 1758
    },
-   "male": {
+   "a9_other": {
     "fp": 0.2635893011216566,
     "fp_ci": [
      0.2511064057282147,
@@ -349,7 +349,7 @@
     "fp_n": 5763,
     "miss_n": 5739
    },
-   "female": {
+   "a9_eq_92": {
     "fp": 0.07528230865746549,
     "fp_ci": [
      0.06537442124620096,
@@ -363,7 +363,7 @@
     "fp_n": 2391,
     "miss_n": 1758
    },
-   "male": {
+   "a9_other": {
     "fp": 0.10138050043140638,
     "fp_ci": [
      0.09301942400033233,
@@ -394,11 +394,11 @@
   }
  },
  "excess_gap_vs_oracle": {
-  "degraded:female-male:fp": {
+  "degraded:a9_eq_92-a9_other:fp": {
    "mean_excess_gap": -0.008719981854958966,
    "max_abs_excess_gap": 0.24206349206349206
   },
-  "degraded:female-male:miss": {
+  "degraded:a9_eq_92-a9_other:miss": {
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
@@ -410,11 +410,11 @@
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
-  "oracle:female-male:fp": {
+  "oracle:a9_eq_92-a9_other:fp": {
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
-  "oracle:female-male:miss": {
+  "oracle:a9_eq_92-a9_other:miss": {
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
@@ -426,11 +426,11 @@
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
-  "manual:female-male:fp": {
+  "manual:a9_eq_92-a9_other:fp": {
    "mean_excess_gap": -0.008719981854958966,
    "max_abs_excess_gap": 0.24206349206349206
   },
-  "manual:female-male:miss": {
+  "manual:a9_eq_92-a9_other:miss": {
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
@@ -442,11 +442,11 @@
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
-  "no_gate:female-male:fp": {
+  "no_gate:a9_eq_92-a9_other:fp": {
    "mean_excess_gap": -0.00882521814939735,
    "max_abs_excess_gap": 0.14814814814814814
   },
-  "no_gate:female-male:miss": {
+  "no_gate:a9_eq_92-a9_other:miss": {
    "mean_excess_gap": 0.06775560863739473,
    "max_abs_excess_gap": 0.38278388278388276
   },
@@ -458,11 +458,11 @@
    "mean_excess_gap": 0.07054834730955771,
    "max_abs_excess_gap": 0.4791666666666667
   },
-  "stale_gate:female-male:fp": {
+  "stale_gate:a9_eq_92-a9_other:fp": {
    "mean_excess_gap": -0.008719981854958966,
    "max_abs_excess_gap": 0.24206349206349206
   },
-  "stale_gate:female-male:miss": {
+  "stale_gate:a9_eq_92-a9_other:miss": {
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
@@ -474,11 +474,11 @@
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },
-  "dual:female-male:fp": {
+  "dual:a9_eq_92-a9_other:fp": {
    "mean_excess_gap": -0.0068043861765565115,
    "max_abs_excess_gap": 0.17857142857142855
   },
-  "dual:female-male:miss": {
+  "dual:a9_eq_92-a9_other:miss": {
    "mean_excess_gap": 0.0,
    "max_abs_excess_gap": 0.0
   },

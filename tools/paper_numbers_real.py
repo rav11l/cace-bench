@@ -5,8 +5,7 @@
         results/shift-real-n1000 paper/generated
 """
 import glob
-import gzip
-import json
+from real_tables import load_cell
 import os
 import sys
 
@@ -16,7 +15,7 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def load(d):
-    return [json.load(gzip.open(f, "rt")) for f in sorted(glob.glob(os.path.join(d, "cell-*.json.gz")))]
+    return [load_cell(f) for f in sorted(glob.glob(os.path.join(d, "cell-*.json.gz")))]
 
 
 cells, eps_cells, small = load(MAIN), load(EPS), load(N1000)
@@ -84,7 +83,7 @@ appl = {"household": 0}
 import evolve_real  # noqa: E402
 A = evolve_real.applicants()
 mac("rhouseholdshare", f"{100 * sum(a['purpose'] == 'household_goods' for a in A) / len(A):.0f}")
-mac("rfemale", sum(a["female"] for a in A)); mac("ryoung", sum(a["young"] for a in A))
+mac("rANineEq", sum(a["a9_eq_92"] for a in A)); mac("ryoung", sum(a["young"] for a in A))
 
 
 # excess subgroup gap over the oracle's own gap, per run
@@ -103,7 +102,7 @@ shc = [c for c in cells if sh(c)]
 for arm, lab in (("dual", "Dual"), ("no_gate", "No gate")):
     for cs, cl in ((other, f"other ({len(other)})"), (shc, f"scope-high ({len(shc)})")):
         cellsx = []
-        for pair in (("female", "male"), ("under25", "25plus")):
+        for pair in (("a9_eq_92", "a9_other"), ("under25", "25plus")):
             for metric in ("fp", "miss"):
                 xs = excess(cs, arm, pair, metric)
                 mean = sum(xs) / len(xs)
@@ -112,12 +111,12 @@ for arm, lab in (("dual", "Dual"), ("no_gate", "No gate")):
         rows.append(f"{lab}, {cl} & " + " & ".join(cellsx) + r" \\")
 open(os.path.join(OUT, "tab_real.tex"), "w").write("\n".join(rows) + "\n")
 
-xs = excess(shc, "dual", ("female", "male"), "fp")
-mac("rshfemfpmean", pp(sum(xs) / len(xs))); mac("rshfemfpmax", pp(max(abs(x) for x in xs)))
+xs = excess(shc, "dual", ("a9_eq_92", "a9_other"), "fp")
+mac("rshANinefpmean", pp(sum(xs) / len(xs))); mac("rshANinefpmax", pp(max(abs(x) for x in xs)))
 xs = excess(shc, "dual", ("under25", "25plus"), "fp")
 mac("rshyoungfpmean", pp(sum(xs) / len(xs))); mac("rshyoungfpmax", pp(max(abs(x) for x in xs)))
-xs = excess(cells, "no_gate", ("female", "male"), "miss")
-mac("rngfemmissmax", pp(max(abs(x) for x in xs)))
+xs = excess(cells, "no_gate", ("a9_eq_92", "a9_other"), "miss")
+mac("rngANinemissmax", pp(max(abs(x) for x in xs)))
 xs = excess(cells, "no_gate", ("under25", "25plus"), "miss")
 mac("rngyoungmissmax", pp(max(abs(x) for x in xs)))
 
