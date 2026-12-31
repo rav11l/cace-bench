@@ -1,0 +1,41 @@
+{
+  "case": "P01",
+  "chain": "ethereum",
+  "vault": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+  "asset": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+  "scored": false,
+  "commitment_verified": null,
+  "start": {
+    "block": 26097498,
+    "block_hash": "0x5e8afc151ce18097efe5b3d209b00a89cc4cfebda6feeb5c5b0457970cf787a8",
+    "unix_seconds": 1790858075,
+    "supply_raw": "414282727522450160114395154",
+    "assets_per_share_raw": "1013103956984974783"
+  },
+  "end": {
+    "block": 26743149,
+    "block_hash": "0x3ec95534456bc9ff7e65e2b3e8e3aa502a572cb2a4f25821b3611ed2c5156434",
+    "unix_seconds": 1798634075,
+    "supply_raw": "274510105590745363697377517",
+    "assets_per_share_raw": "1019443572862751113"
+  },
+  "rule_replay": {
+    "top_collateral": "kBTC",
+    "top_supplied_rlusd": 219985383.6,
+    "deployed_rlusd": 386534613.31,
+    "fraction": 0.5691,
+    "limit": 0.25,
+    "reconstructed_verdict": "NO-GO"
+  },
+  "return_pct": "0.6257616342",
+  "net_loss_rlusd": false,
+  "accruals": 6145,
+  "negative_accruals": 0,
+  "management_fee_shares_raw": "0",
+  "deposits": 2641,
+  "withdrawals": 3090,
+  "last_withdrawal": "0x635c8a0d611923aadd63bf92742bb6ae1e29ca2d0767daadb779e2a7de66882a",
+  "minted_including_fees_raw": "560581242915604166098582448",
+  "burned_raw": "700353864847308962515600085",
+  "events_sha256": "363a69997435bb9d431259489d6f40bbdeb4558bec78cd415103ebaf8a6cdee4"
+}
