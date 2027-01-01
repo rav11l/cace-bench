@@ -1604,8 +1604,8 @@
       "sources": null,
       "rule_truth": null,
       "realized": {
-        "loss": null,
-        "summary": "Pending until 2026-12-30 (T0 + 90d)."
+        "loss": false,
+        "summary": "The NO-GO rule flagged two concentration breaches. After 90 days, a fixed share position worth 1,000,000 RLUSD at entry was redeemable for 1,006,257.62 RLUSD (+0.6258%). No principal loss in RLUSD was observed. October exit penalties applied to withdrawing depositors."
       },
       "stresses": [
         "pre-registration: the adapter's verdict and capsules are hashed at T0 and scored only after the horizon"
