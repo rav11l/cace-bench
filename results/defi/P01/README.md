@@ -2,7 +2,9 @@
 
 **One vault share gained 0.6257616342% in RLUSD.** Replaying the public rules at the starting block yields **NO-GO**. On a net-loss test this is a false positive. The rule detected real concentration risk, but a holder of a fixed number of shares finished the period with more RLUSD per share.
 
-**Status on 31 December 2026 — independent reconstruction, unscored.** The [1 October commitment](https://github.com/rav11l/cace-bench/commit/6e2b8eac9f779d494344234183657c61661fb97f) and [Telegram announcement](https://t.me/digitaleconomylab/328) give the same SHA-256 as the [ledger](../../../data/prospective/ledger.jsonl). The original salted record was unavailable for verification. The committed verdict remains unverified. This observation leaves the prospective score and the ledger unchanged.
+**Update on 1 January 2027.** The [disclosed record](../../../data/prospective/revealed/P01.json) matches the SHA-256 in the [1 October commitment](https://github.com/rav11l/cace-bench/commit/6e2b8eac9f779d494344234183657c61661fb97f), the [ledger](../../../data/prospective/ledger.jsonl) and the [Telegram announcement](https://t.me/digitaleconomylab/328). The preregistered **NO-GO** agrees with the independent replay. The [formal disclosure](../../../data/prospective/revealed/P01.md) reports no loss of principal in RLUSD.
+
+The replay below dates from 31 December 2026, before verification of the original record. Its archived [result.json](result.json) retains `commitment_verified: null` because the replay uses only public chain data. P01 remains outside the historical score.
 
 ## What happened to a share?
 
@@ -17,7 +19,7 @@ The endpoint return is the final value divided by the initial value, less one. T
 
 ## Why the rules flag the vault
 
-At the starting block, the vault supplied 219,985,383.60 RLUSD to the kBTC-backed market out of 386,534,613.31 RLUSD deployed across ten listed markets. The [allocation calculation](https://github.com/rav11l/cace-bench/blob/6e2b8eac9f779d494344234183657c61661fb97f/tools/snapshot_p01.py#L193-L221) excludes idle assets. The resulting **56.91%** exceeds the [25% limit](https://github.com/rav11l/cace-bench/blob/6e2b8eac9f779d494344234183657c61661fb97f/tools/reconstruct_historical.py#L38). With complete allocation data, [the rule](https://github.com/rav11l/cace-bench/blob/6e2b8eac9f779d494344234183657c61661fb97f/defi_track.py#L87-L102) immediately returns FLAG (NO-GO). This suffices to reconstruct the decision without reconstructing the original 249 evidence entries.
+At the starting block, the vault supplied 219,985,383.60 RLUSD to the kBTC-backed market out of 386,534,613.31 RLUSD deployed across ten listed markets. The [allocation calculation](https://github.com/rav11l/cace-bench/blob/6e2b8eac9f779d494344234183657c61661fb97f/tools/snapshot_p01.py#L193-L221) excludes idle assets. The resulting **56.91%** exceeds the [25% limit](https://github.com/rav11l/cace-bench/blob/6e2b8eac9f779d494344234183657c61661fb97f/tools/reconstruct_historical.py#L38). With complete allocation data, [the rule](https://github.com/rav11l/cace-bench/blob/6e2b8eac9f779d494344234183657c61661fb97f/defi_track.py#L87-L102) immediately returns FLAG (NO-GO). The replay needs only this breach to reproduce NO-GO. The disclosed record contains 253 evidence capsules, correcting the count of 249 in the original announcement.
 
 ## Checks across the interval
 
@@ -31,4 +33,19 @@ Set `RPC_ETHEREUM` to an archive endpoint supporting historical `eth_call` and `
 
 MEV Blocker and the public Blast endpoint returned identical boundary share values and starting allocation data. The interval logs came from MEV Blocker. A separate dRPC receipt confirmed the last withdrawal. Block and transaction links above are explorer references.
 
-A formal reveal still requires the salted `P01.json` to pass `python prereg.py verify --record <path>` against the original ledger entry.
+To verify the separate commitment from the repository root, run the following Python code. The digest covers the original record. The realized outcome is stored separately.
+
+```python
+import json
+from pathlib import Path
+
+from prereg import digest
+
+base = Path("data/prospective")
+record = json.loads((base / "revealed/P01.json").read_text(encoding="utf-8"))["record"]
+entries = (base / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
+ledger = {e["id"]: e["sha256"] for e in map(json.loads, filter(str.strip, entries))}
+assert record["id"] == "P01"
+assert digest(record) == record["commitment"] == ledger["P01"]
+print("P01 commitment verified")
+```

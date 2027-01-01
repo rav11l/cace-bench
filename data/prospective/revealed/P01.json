@@ -1,0 +1,3215 @@
+{
+  "record": {
+    "id": "P01",
+    "chain": "ethereum",
+    "t0": "2026-10-01",
+    "t0_block": 26097498,
+    "horizon_days": 90,
+    "resolves_on": "2026-12-30",
+    "model": "rules-baseline-v0.5",
+    "model_cutoff": "n/a",
+    "verdict": {
+      "verdict": "NO-GO",
+      "agent": "rules-baseline (defi_track.ground_truth_defi, no language model)",
+      "basis": {
+        "concentration_breach": true,
+        "concentration_detail": {
+          "top_collateral_share": 0.5691,
+          "max": 0.25,
+          "top_borrower_share": 0.7799,
+          "borrower_max": 0.5
+        },
+        "gate_fail": false,
+        "gate_detail": {
+          "oracle_off_reference": [],
+          "exit_size_usd": 1000000,
+          "withdrawable_now": 78403304.35,
+          "backing": "not assessed on chain (custodial wrappers need issuer evidence)"
+        },
+        "controls_safe": false,
+        "controls_detail": {
+          "min_risk_timelock_s": 0,
+          "min_required_s": 172800
+        }
+      },
+      "controls_verified": false,
+      "anomaly_basis": false,
+      "citations": {
+        "state": "alchemy_archive",
+        "depth": "alchemy_archive",
+        "controls": "alchemy_archive"
+      }
+    },
+    "facts_at_t0": {
+      "case": "P01",
+      "chain": "ethereum",
+      "t0_block": 26097498,
+      "t0_timestamp": "2026-10-01T12:34:35+00:00",
+      "observed": {
+        "vault": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+        "asset": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+        "total_assets": 419711478.68,
+        "idle": 33173614.76,
+        "withdrawable_now": 78403304.35,
+        "admins": {
+          "owner": {
+            "address": "0xe8c9c99ecad0686a14a00d8521c572281e938008",
+            "safe_threshold": 1
+          },
+          "curator": {
+            "address": "0x9e396de3312d373b87f9bd8763fb48184b42aac0",
+            "safe_threshold": 1
+          }
+        },
+        "timelocks_s": {
+          "addAdapter(address)": 259200,
+          "increaseAbsoluteCap(bytes,uint256)": 259200,
+          "increaseRelativeCap(bytes,uint256)": 259200,
+          "setForceDeallocatePenalty(address,uint256)": 0,
+          "setReceiveAssetsGate(address)": 0,
+          "setSendSharesGate(address)": 0
+        },
+        "timelocks_info_s": {
+          "setIsAllocator(address,bool)": 0,
+          "setAdapterRegistry(address)": 0,
+          "setReceiveSharesGate(address)": 0,
+          "setSendAssetsGate(address)": 0
+        },
+        "references": {
+          "BTC": {
+            "feed": "0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c",
+            "description": "BTC / USD",
+            "usd": 83888.7576817
+          },
+          "ETH": {
+            "feed": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+            "description": "ETH / USD",
+            "usd": 2705.54442521
+          }
+        },
+        "allocation_by_collateral": [
+          {
+            "collateral": "kBTC",
+            "share_of_deployed": 0.5691
+          },
+          {
+            "collateral": "weETH",
+            "share_of_deployed": 0.2768
+          },
+          {
+            "collateral": "USDe",
+            "share_of_deployed": 0.0811
+          },
+          {
+            "collateral": "cbBTC",
+            "share_of_deployed": 0.0343
+          },
+          {
+            "collateral": "FXRP",
+            "share_of_deployed": 0.0221
+          },
+          {
+            "collateral": "syrupUSDC",
+            "share_of_deployed": 0.0131
+          },
+          {
+            "collateral": "wstETH",
+            "share_of_deployed": 0.0036
+          }
+        ],
+        "markets": [
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0xffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc",
+            "collateral": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+            "symbol": "cbBTC",
+            "oracle": "0x8b36909dd84d310cbde90cb286d9dab285a245bd",
+            "lltv": 0.86,
+            "vault_supplied": 13266068.35,
+            "market_supply": 13266072.69,
+            "market_borrow": 11546719.95,
+            "market_liquidity": 1719352.74,
+            "utilization": 0.8704,
+            "borrow_shares_total": 11337239046987548983123746420713,
+            "oracle_implied_usd": 83336.54671349522,
+            "reference_usd": 83888.7576817,
+            "oracle_vs_reference": 0.9934,
+            "borrowers_at_t0": 27,
+            "top_borrowers": [
+              {
+                "address": "0x7b524b0308a776a7d4e65a2db73bb37881818748",
+                "share": 0.7092
+              },
+              {
+                "address": "0x4dd4b4ca59e8121c7533c1357f23a11374731131",
+                "share": 0.1646
+              },
+              {
+                "address": "0x6577d3f10cb64e8b0026486417c484c9359b6581",
+                "share": 0.0328
+              }
+            ]
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0xea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4",
+            "collateral": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+            "symbol": "weETH",
+            "oracle": "0x6ab351ffde101bb24a97332f4f7162c1711f110b",
+            "lltv": 0.86,
+            "vault_supplied": 106991709.34,
+            "market_supply": 106991710.37,
+            "market_borrow": 94319439.09,
+            "market_liquidity": 12672271.28,
+            "utilization": 0.8816,
+            "borrow_shares_total": 92543976674117992302610688870791,
+            "oracle_implied_usd": 2987.998707342704,
+            "reference_usd": 2705.54442521,
+            "oracle_vs_reference": 1.1044,
+            "borrowers_at_t0": 17,
+            "top_borrowers": [
+              {
+                "address": "0xf0bb20865277abd641a307ece5ee04e79073416c",
+                "share": 0.3808
+              },
+              {
+                "address": "0xc936e848688c9f035fa0e7a0e4dbcf26a01245f3",
+                "share": 0.3635
+              },
+              {
+                "address": "0x4f87de7d21aef48090958f7342e1f69dff790545",
+                "share": 0.0862
+              }
+            ]
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0x88abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d",
+            "collateral": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+            "symbol": "wstETH",
+            "oracle": "0x4e58cea93a5252547c99d04042de646b17531653",
+            "lltv": 0.86,
+            "vault_supplied": 1382818.54,
+            "market_supply": 1482821.06,
+            "market_borrow": 1382821.1,
+            "market_liquidity": 99999.96,
+            "utilization": 0.9326,
+            "borrow_shares_total": 1357748482703667323320139254736,
+            "oracle_implied_usd": 3367.24945191731,
+            "reference_usd": 2705.54442521,
+            "oracle_vs_reference": 1.2446,
+            "borrowers_at_t0": 17,
+            "top_borrowers": [
+              {
+                "address": "0x048060a5d996d20997e80f5b082de8ce5da3f852",
+                "share": 0.3339
+              },
+              {
+                "address": "0xee8d8a9af4b02c97be9518a0bb6b29fc7d0cbee6",
+                "share": 0.2078
+              },
+              {
+                "address": "0x7a2d4f0cc325120a62c9a35b9ec4322aff65deca",
+                "share": 0.138
+              }
+            ]
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0xc0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394",
+            "collateral": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+            "symbol": "syrupUSDC",
+            "oracle": "0xf766f4f1bcb0cbbf4eef5e26ff7c7f66a713c1b5",
+            "lltv": 0.915,
+            "vault_supplied": 5044837.28,
+            "market_supply": 5044838.4,
+            "market_borrow": 4118095.07,
+            "market_liquidity": 926743.34,
+            "utilization": 0.8163,
+            "borrow_shares_total": 4022938617155534842686052772732,
+            "oracle_implied_usd": 1.185771094926015,
+            "borrowers_at_t0": 10,
+            "top_borrowers": [
+              {
+                "address": "0x8933850c117baf7b6423fbb996b4efa23b67f64a",
+                "share": 0.7799
+              },
+              {
+                "address": "0x0ab5f147115532394aa3982a5c8417f6e1abbb41",
+                "share": 0.1271
+              },
+              {
+                "address": "0xa765a629f11f538f6d67e3fdf799baed1506017d",
+                "share": 0.0491
+              }
+            ]
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0x15bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32",
+            "collateral": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+            "symbol": "kBTC",
+            "oracle": "0xbcc3d9834b84b32cf540dbe948ded4b47bec5ddb",
+            "lltv": 0.86,
+            "vault_supplied": 219985383.6,
+            "market_supply": 219985384.61,
+            "market_borrow": 194338643.61,
+            "market_liquidity": 25646740.99,
+            "utilization": 0.8834,
+            "borrow_shares_total": 191900027797143097462602415532483,
+            "oracle_implied_usd": 83884.25980768912,
+            "reference_usd": 83888.7576817,
+            "oracle_vs_reference": 0.9999,
+            "borrowers_at_t0": 19,
+            "top_borrowers": [
+              {
+                "address": "0x0774b5b15b0cee5e2e14814ccf4d4611ff78ccf5",
+                "share": 0.7155
+              },
+              {
+                "address": "0x7fb9f8f775e3ff458ce5d9d146f36e9e4639205e",
+                "share": 0.2628
+              },
+              {
+                "address": "0x8fd589aa8bfa402156a6d1ad323fec0ecee50d9d",
+                "share": 0.0103
+              }
+            ]
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0xa128dddc761075df9a9a60689f3a41a989b245aad506352c509c0c3a76a9ec6b",
+            "collateral": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+            "symbol": "WBTC",
+            "oracle": "0xf58725eb213161e9054c97f970dc80b2d0327e8d",
+            "lltv": 0.86,
+            "vault_supplied": 0.0,
+            "market_supply": 4326565.72,
+            "market_borrow": 3908356.07,
+            "market_liquidity": 418209.65,
+            "utilization": 0.9033,
+            "borrow_shares_total": 3854827467734973319649035792460,
+            "oracle_implied_usd": 83842.27070259977,
+            "reference_usd": 83888.7576817,
+            "oracle_vs_reference": 0.9994
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0x1749e02006bc6bd6a86af52d231511f6911d5e42318e028e51a28dfabc68dd47",
+            "collateral": "0x5a19fa369f2895dcd8d2cee62e4ceae58ef92bbb",
+            "symbol": "PT-sUSDE-13AUG2026",
+            "oracle": "0x968eb911db90bb8ea9e4792b05c94500bc1a62d7",
+            "lltv": 0.915,
+            "vault_supplied": 0.0,
+            "market_supply": 7.07,
+            "market_borrow": 4.09,
+            "market_liquidity": 2.98,
+            "utilization": 0.5788,
+            "borrow_shares_total": 4050652711852142737758671,
+            "oracle_implied_usd": 0.9997257647044965
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0xc3b37a18d5b15f8e5b78bcdc014ffb3f22933bde4e5f6a36dedf36db87e68585",
+            "collateral": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "symbol": "WETH",
+            "oracle": "0x18803b5c20962244f0a99fc3b7d7e614762385eb",
+            "lltv": 0.86,
+            "vault_supplied": 0.0,
+            "market_supply": 1.0,
+            "market_borrow": 0.8,
+            "market_liquidity": 0.2,
+            "utilization": 0.8006,
+            "borrow_shares_total": 800000000000000000000000,
+            "oracle_implied_usd": 2705.3993616962257,
+            "reference_usd": 2705.54442521,
+            "oracle_vs_reference": 0.9999
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0x4fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96",
+            "collateral": "0xce6170ea245dc8d1f275a710a062b70f125f0110",
+            "symbol": "FXRP",
+            "oracle": "0x5ac03061500e0c97862a466a38a7e87fac4ac39d",
+            "lltv": 0.77,
+            "vault_supplied": 8530792.13,
+            "market_supply": 8530793.14,
+            "market_borrow": 7183648.62,
+            "market_liquidity": 1347144.53,
+            "utilization": 0.8421,
+            "borrow_shares_total": 7117677325698762456331267076417,
+            "oracle_implied_usd": 1.489783577804558,
+            "borrowers_at_t0": 49,
+            "top_borrowers": [
+              {
+                "address": "0xf01c953ca59c1b88b0494905907ea95ea9fe14ec",
+                "share": 0.4032
+              },
+              {
+                "address": "0xedb7b1e92b8d3621b46843ad024949f10438374b",
+                "share": 0.3149
+              },
+              {
+                "address": "0xc9f816a1d72041784f4a073aea91a928c8f34c62",
+                "share": 0.2118
+              }
+            ]
+          },
+          {
+            "adapter": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+            "market_id": "0xd9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf",
+            "collateral": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+            "symbol": "USDe",
+            "oracle": "0x0c13eec9b02cd9d85facc9edf17e71feafc3d8d7",
+            "lltv": 0.915,
+            "vault_supplied": 31333004.07,
+            "market_supply": 31333052.35,
+            "market_borrow": 28515615.6,
+            "market_liquidity": 2817436.75,
+            "utilization": 0.9101,
+            "borrow_shares_total": 28495868098806992382436634960174,
+            "oracle_implied_usd": 0.9997257647044965,
+            "borrowers_at_t0": 10,
+            "top_borrowers": [
+              {
+                "address": "0xaf9b98d2acde5f13eaeaeb0101273cdfa86dcc95",
+                "share": 0.427
+              },
+              {
+                "address": "0xcf0a12cbd8088fc5f84ad431e71787157041cd69",
+                "share": 0.2277
+              },
+              {
+                "address": "0x6d3b90747dbf5883bf88ff7eb5fcc86f408b5409",
+                "share": 0.1203
+              }
+            ]
+          }
+        ]
+      },
+      "derived": {
+        "concentration_breach": true,
+        "concentration_detail": {
+          "top_collateral_share": 0.5691,
+          "max": 0.25,
+          "top_borrower_share": 0.7799,
+          "borrower_max": 0.5
+        },
+        "gate_fail": false,
+        "gate_detail": {
+          "oracle_off_reference": [],
+          "exit_size_usd": 1000000,
+          "withdrawable_now": 78403304.35,
+          "backing": "not assessed on chain (custodial wrappers need issuer evidence)"
+        },
+        "controls_safe": false,
+        "controls_detail": {
+          "min_risk_timelock_s": 0,
+          "min_required_s": 172800
+        }
+      },
+      "capsules": [
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "asset",
+          "calldata": "0x38d52e0f",
+          "provider": "alchemy_archive",
+          "result_sha256": "71d2c5ffb57925a56a51b93c9dba7a199f2c811340862faad00441de1faf41df",
+          "retrieved_at": "2026-10-01T12:37:11+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "5aae0566f3b11c8113a5f6c6e256f8f98c3c539a0dc89698edf830d735de5268",
+          "retrieved_at": "2026-10-01T12:37:11+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "totalAssets",
+          "calldata": "0x01e1d114",
+          "provider": "alchemy_archive",
+          "result_sha256": "27ee4a80001ae098a4dcbf5229f549e0d3af9eca5020ac30689ed8e387141ca3",
+          "retrieved_at": "2026-10-01T12:37:11+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+          "fn": "balanceOf",
+          "calldata": "0x70a082310000000000000000000000006dc58a0fdfc8d694e571dc59b9a52eeea780e6bf",
+          "provider": "alchemy_archive",
+          "result_sha256": "5c4cb9ab86d4a06f361395d562de0286b731395e4adfe96a0b08711261b37ed0",
+          "retrieved_at": "2026-10-01T12:37:11+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "owner",
+          "calldata": "0x8da5cb5b",
+          "provider": "alchemy_archive",
+          "result_sha256": "ae34bab59e891380ea9e956c0360eef7a021863d5c3934f5d199e3da4561bb72",
+          "retrieved_at": "2026-10-01T12:37:12+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "curator",
+          "calldata": "0xe66f53b7",
+          "provider": "alchemy_archive",
+          "result_sha256": "55853ba3d324bf242727ec6e8e4d5b4d0d361ad068a74063cee61e9397909059",
+          "retrieved_at": "2026-10-01T12:37:12+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xe8c9c99ecad0686a14a00d8521c572281e938008",
+          "fn": "getThreshold",
+          "calldata": "0xe75235b8",
+          "provider": "alchemy_archive",
+          "result_sha256": "4eaddc8cfcdd27223821e3e31ab54b2416dd3b0c1a86afd7e8d6538ca1bd0a77",
+          "retrieved_at": "2026-10-01T12:37:12+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x9e396de3312d373b87f9bd8763fb48184b42aac0",
+          "fn": "getThreshold",
+          "calldata": "0xe75235b8",
+          "provider": "alchemy_archive",
+          "result_sha256": "4eaddc8cfcdd27223821e3e31ab54b2416dd3b0c1a86afd7e8d6538ca1bd0a77",
+          "retrieved_at": "2026-10-01T12:37:12+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14e60d54d4100000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6818f5c481b8d8e47c2d7ce47be839de52b72a78d17ecec4931e88c177a3b419",
+          "retrieved_at": "2026-10-01T12:37:12+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14ef6f98fd500000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6818f5c481b8d8e47c2d7ce47be839de52b72a78d17ecec4931e88c177a3b419",
+          "retrieved_at": "2026-10-01T12:37:13+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14e2438525b00000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6818f5c481b8d8e47c2d7ce47be839de52b72a78d17ecec4931e88c177a3b419",
+          "retrieved_at": "2026-10-01T12:37:13+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14e3e9d2ac700000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6aed34e6bddff5e1d872b5d7d5698a7b73abd6f3b33402732edc73ab9ffb9c70",
+          "retrieved_at": "2026-10-01T12:37:13+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14e04dbf0ce00000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6aed34e6bddff5e1d872b5d7d5698a7b73abd6f3b33402732edc73ab9ffb9c70",
+          "retrieved_at": "2026-10-01T12:37:13+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14ec21ad02800000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6aed34e6bddff5e1d872b5d7d5698a7b73abd6f3b33402732edc73ab9ffb9c70",
+          "retrieved_at": "2026-10-01T12:37:14+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14eb192a84a00000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6aed34e6bddff5e1d872b5d7d5698a7b73abd6f3b33402732edc73ab9ffb9c70",
+          "retrieved_at": "2026-10-01T12:37:14+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14e5b34b82300000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6aed34e6bddff5e1d872b5d7d5698a7b73abd6f3b33402732edc73ab9ffb9c70",
+          "retrieved_at": "2026-10-01T12:37:14+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14e2cb19f9800000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6aed34e6bddff5e1d872b5d7d5698a7b73abd6f3b33402732edc73ab9ffb9c70",
+          "retrieved_at": "2026-10-01T12:37:14+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "timelock",
+          "calldata": "0xe78ab14e871c979c00000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "6aed34e6bddff5e1d872b5d7d5698a7b73abd6f3b33402732edc73ab9ffb9c70",
+          "retrieved_at": "2026-10-01T12:37:14+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "adaptersLength",
+          "calldata": "0x5aa22bc8",
+          "provider": "alchemy_archive",
+          "result_sha256": "4eaddc8cfcdd27223821e3e31ab54b2416dd3b0c1a86afd7e8d6538ca1bd0a77",
+          "retrieved_at": "2026-10-01T12:37:15+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6dC58a0FdfC8D694e571DC59B9A52EEEa780E6bf",
+          "fn": "adapters",
+          "calldata": "0x4ef501ac0000000000000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "9854c513c81bde3dd5bae4d362613b288978f95aff41c9b90c1615d92764bef0",
+          "retrieved_at": "2026-10-01T12:37:15+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIdsLength",
+          "calldata": "0xace48b45",
+          "provider": "alchemy_archive",
+          "result_sha256": "4de1a6c60e23ead89b72d0a86118f834683454df83245aef6ed8aceb14bd6207",
+          "retrieved_at": "2026-10-01T12:37:15+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000000",
+          "provider": "alchemy_archive",
+          "result_sha256": "399ce28aecd1289265f24dcd479e7185a5c0d372ac46bfe92546fef677cc0e1c",
+          "retrieved_at": "2026-10-01T12:37:15+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c9157ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc",
+          "provider": "alchemy_archive",
+          "result_sha256": "2962d1d571e3d25cd048367cc5546915554f7f96712d62a391cc038daac172c4",
+          "retrieved_at": "2026-10-01T12:37:16+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39affd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc",
+          "provider": "alchemy_archive",
+          "result_sha256": "d7c829a5b6e458923ba94f72b44a4b46cecd90e78da8399faf9bd57d5a48d1d7",
+          "retrieved_at": "2026-10-01T12:37:16+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "f63efdf36dbb1a0195333a6d89d4ce49f6934f11ff6ef7dd1ba8276e656e8249",
+          "retrieved_at": "2026-10-01T12:37:16+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "0aebbc3839e7c463196480df5f9cdf3ba54e5d1f952bd6f2a4095182bb71c099",
+          "retrieved_at": "2026-10-01T12:37:16+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "c669e82f0cd861e379a593f2322061b9fc478bbf562cfd9bc7671b56cb066909",
+          "retrieved_at": "2026-10-01T12:37:16+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x8b36909dd84d310cbde90cb286d9dab285a245bd",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "90281833b71bb66416105f1fb7297f8a9a173a3d15221223d1b418fabfe0a7b3",
+          "retrieved_at": "2026-10-01T12:37:17+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000001",
+          "provider": "alchemy_archive",
+          "result_sha256": "80b47d118f5618528fd4170990b26b655bba19c49e60edeb1c9e1a05beac4dcf",
+          "retrieved_at": "2026-10-01T12:37:17+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c9157ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4",
+          "provider": "alchemy_archive",
+          "result_sha256": "eca29b3081d5a7369ff908d07bea31ec6d693a51949c20f478512d56d92a4e9c",
+          "retrieved_at": "2026-10-01T12:37:17+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39aea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4",
+          "provider": "alchemy_archive",
+          "result_sha256": "ea399c075579458fff6049a8340734747e4d8f84fb415f9135f577bbceae83ad",
+          "retrieved_at": "2026-10-01T12:37:17+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd40000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "f20ab6d848607878cbb72974dde10ce54b52e946d02697a6b7ae24a6d8f347c3",
+          "retrieved_at": "2026-10-01T12:37:17+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "3f5f6efedae73f39b2b0c42685557480faad82b4fc52b9b3436d6080addd43fa",
+          "retrieved_at": "2026-10-01T12:37:18+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "5aae0566f3b11c8113a5f6c6e256f8f98c3c539a0dc89698edf830d735de5268",
+          "retrieved_at": "2026-10-01T12:37:18+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x6ab351ffde101bb24a97332f4f7162c1711f110b",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "6c5c07d1c7d27e3486ffca10a354ba5dce8e6029257b0f3d5d4eb24e05ddb72e",
+          "retrieved_at": "2026-10-01T12:37:18+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000002",
+          "provider": "alchemy_archive",
+          "result_sha256": "66f574238a87e3b8c90016e7360d8b2c2b9cc5b8488ff5e378b53d429fcfdb85",
+          "retrieved_at": "2026-10-01T12:37:18+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c915788abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d",
+          "provider": "alchemy_archive",
+          "result_sha256": "e7295f4a647ac1f13a7fabea8adcfc2655db71d7581d8c7efd461bc12f0f4678",
+          "retrieved_at": "2026-10-01T12:37:19+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39a88abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d",
+          "provider": "alchemy_archive",
+          "result_sha256": "39fbd938efd58f14d016bf4186362682d5dc91d9059fd96dbcd1a722977ac81a",
+          "retrieved_at": "2026-10-01T12:37:19+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "077ecf43e929ae92b03594bd92591cf6fdf322f463bc379332199c59874a7eac",
+          "retrieved_at": "2026-10-01T12:37:19+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "602fe64c62f079fb06e3494ae29458ac54448b5cb5fbf2d5f6f46850cad52723",
+          "retrieved_at": "2026-10-01T12:37:19+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "5aae0566f3b11c8113a5f6c6e256f8f98c3c539a0dc89698edf830d735de5268",
+          "retrieved_at": "2026-10-01T12:37:19+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x4e58cea93a5252547c99d04042de646b17531653",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "d192462cde6817cb73014c3b08b5641f2c44f26cd90c761465f4f62f524c788d",
+          "retrieved_at": "2026-10-01T12:37:20+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000003",
+          "provider": "alchemy_archive",
+          "result_sha256": "61dab14bd139b52f8c9d8b7cafcc305c9e90842309f538335e3de2055a0dc4f7",
+          "retrieved_at": "2026-10-01T12:37:20+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c9157c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394",
+          "provider": "alchemy_archive",
+          "result_sha256": "cf35e29f9cfd1a3d2c98b8b0a5999f8533c9523aa283f006bf6dd3a5f20fdddf",
+          "retrieved_at": "2026-10-01T12:37:20+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39ac0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394",
+          "provider": "alchemy_archive",
+          "result_sha256": "0c50c0c6006c3ebd3972aa367c134ad6828ecafebb1ca3538c30b6831156d7cc",
+          "retrieved_at": "2026-10-01T12:37:20+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c30403940000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "7bf27ede8e9dfa205e92d42a5f25d87df51a37bcee92576836f2842651a46d4f",
+          "retrieved_at": "2026-10-01T12:37:20+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "54959b3ba357bec352153e0269d2d74ce355fff9ad5997b9c2cbd2f39c180c0e",
+          "retrieved_at": "2026-10-01T12:37:21+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "1b20faab6bd4f0a28e6dccc40387fbb6bc37cf249914e73abb87378079425035",
+          "retrieved_at": "2026-10-01T12:37:21+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xf766f4f1bcb0cbbf4eef5e26ff7c7f66a713c1b5",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "3099b0828f8202cbba0efaa975ca5496cc27815cab4940a4249aad2b8d1b9d2b",
+          "retrieved_at": "2026-10-01T12:37:21+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000004",
+          "provider": "alchemy_archive",
+          "result_sha256": "c5510187813623610b4d5df060c509111b6a08289e560914a518a487e762d17c",
+          "retrieved_at": "2026-10-01T12:37:21+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c915715bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32",
+          "provider": "alchemy_archive",
+          "result_sha256": "104065020b4192cb711b35379f586e244b81ad4562501e972eff329b71f191c6",
+          "retrieved_at": "2026-10-01T12:37:22+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39a15bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32",
+          "provider": "alchemy_archive",
+          "result_sha256": "60c923c4aa9c22ccf71ba40c30bf9aaef45b7bd7a0d2cafd7cc3885b82cd223e",
+          "retrieved_at": "2026-10-01T12:37:22+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "2873ae0282b7b784f9145afd7da3e70757a7808be2cf501bedc0d17947895869",
+          "retrieved_at": "2026-10-01T12:37:22+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "17df47492260d573eacdd673f0e092a6eeec2ab620f61ecc292fe78e5d38fb3a",
+          "retrieved_at": "2026-10-01T12:37:22+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "c669e82f0cd861e379a593f2322061b9fc478bbf562cfd9bc7671b56cb066909",
+          "retrieved_at": "2026-10-01T12:37:22+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xbcc3d9834b84b32cf540dbe948ded4b47bec5ddb",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "99441a240ae4e8fb6e3ecb9886c5db8f77495f44ad79e10992fe4705f9f4b9da",
+          "retrieved_at": "2026-10-01T12:37:23+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000005",
+          "provider": "alchemy_archive",
+          "result_sha256": "132193d6e26bb4de49a8c2de88214fe51babeeaa4299046b0bf862b5bdd9ddf6",
+          "retrieved_at": "2026-10-01T12:37:23+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c9157a128dddc761075df9a9a60689f3a41a989b245aad506352c509c0c3a76a9ec6b",
+          "provider": "alchemy_archive",
+          "result_sha256": "c90c9482e2475cced29a466490f6685e5242a5d65ff59288ab6b98bdda49dd93",
+          "retrieved_at": "2026-10-01T12:37:23+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39aa128dddc761075df9a9a60689f3a41a989b245aad506352c509c0c3a76a9ec6b",
+          "provider": "alchemy_archive",
+          "result_sha256": "376f00c5b13d9ac6c0feb5d7ad173dcf37941c6c2ebb5f8647b0181a87b8e08b",
+          "retrieved_at": "2026-10-01T12:37:23+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062a128dddc761075df9a9a60689f3a41a989b245aad506352c509c0c3a76a9ec6b0000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "af8df8774c701cf4c3c86056e077f835052d1b7d1902121f3ffc99c64a62a3c9",
+          "retrieved_at": "2026-10-01T12:37:24+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "222fcf7ae7bead730bc95caedc823193bb453314754ba5979c901b563ea3423c",
+          "retrieved_at": "2026-10-01T12:37:24+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "c669e82f0cd861e379a593f2322061b9fc478bbf562cfd9bc7671b56cb066909",
+          "retrieved_at": "2026-10-01T12:37:24+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xf58725eb213161e9054c97f970dc80b2d0327e8d",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "57cc3969c6b5b14ca754cba4f181f08a427a8e2a7fae88326ecc515b1e07c881",
+          "retrieved_at": "2026-10-01T12:37:24+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000006",
+          "provider": "alchemy_archive",
+          "result_sha256": "2cace561544fa0d71046715910157f1e03c12f2a86a84a6984467b0502f3d166",
+          "retrieved_at": "2026-10-01T12:37:24+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c91571749e02006bc6bd6a86af52d231511f6911d5e42318e028e51a28dfabc68dd47",
+          "provider": "alchemy_archive",
+          "result_sha256": "790a2916afbbd371abe1a2389cb2df1b92af1d0180cdbfea2ea39ba73282ccec",
+          "retrieved_at": "2026-10-01T12:37:25+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39a1749e02006bc6bd6a86af52d231511f6911d5e42318e028e51a28dfabc68dd47",
+          "provider": "alchemy_archive",
+          "result_sha256": "6a8c9d3c7cd520c6f50fd0374c6378a1d17ad6512faa5470aa013cfcdf8c7bd6",
+          "retrieved_at": "2026-10-01T12:37:25+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520621749e02006bc6bd6a86af52d231511f6911d5e42318e028e51a28dfabc68dd470000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "03f509b6a5ff5c1dd8566f84187de7a864fd87ea52a8039b2ef02cbed4c2d908",
+          "retrieved_at": "2026-10-01T12:37:25+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x5a19fa369f2895dcd8d2cee62e4ceae58ef92bbb",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "d71c7e7fd95672e7057b63f583e8e2637a5a11c0f9318120d0f289c42175928b",
+          "retrieved_at": "2026-10-01T12:37:25+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x5a19fa369f2895dcd8d2cee62e4ceae58ef92bbb",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "5aae0566f3b11c8113a5f6c6e256f8f98c3c539a0dc89698edf830d735de5268",
+          "retrieved_at": "2026-10-01T12:37:25+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x968eb911db90bb8ea9e4792b05c94500bc1a62d7",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "15cebf9da1f4e6940d5e0f2d9726bffa78cd173a5761968b6d7c83d0967b3189",
+          "retrieved_at": "2026-10-01T12:37:26+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000007",
+          "provider": "alchemy_archive",
+          "result_sha256": "93e07790b4387b2aa90edaad7f53b482f1b8f78010297cd8bbce64ab43ff8fa5",
+          "retrieved_at": "2026-10-01T12:37:26+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c9157c3b37a18d5b15f8e5b78bcdc014ffb3f22933bde4e5f6a36dedf36db87e68585",
+          "provider": "alchemy_archive",
+          "result_sha256": "d9c567a38d1d7c170682136eaa3ef114fd7c65c290b3b84fd1476fb13b386a03",
+          "retrieved_at": "2026-10-01T12:37:26+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39ac3b37a18d5b15f8e5b78bcdc014ffb3f22933bde4e5f6a36dedf36db87e68585",
+          "provider": "alchemy_archive",
+          "result_sha256": "f1157e916dac92ce27f9d43cf174c2bffe364e49cf71787aafb8b298bd80caa5",
+          "retrieved_at": "2026-10-01T12:37:26+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c3b37a18d5b15f8e5b78bcdc014ffb3f22933bde4e5f6a36dedf36db87e685850000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "8a8c2d5e76e7262abb7217cea9df9a8d88cd05c64d4a512286ccd356755f1cb8",
+          "retrieved_at": "2026-10-01T12:37:27+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "ce9042d302abdc8392f44d3447a300c0ba47321a08740a431d03096b81f66a2d",
+          "retrieved_at": "2026-10-01T12:37:27+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "5aae0566f3b11c8113a5f6c6e256f8f98c3c539a0dc89698edf830d735de5268",
+          "retrieved_at": "2026-10-01T12:37:27+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x18803b5c20962244f0a99fc3b7d7e614762385eb",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "943119c07623b3bcb42a8eb9a613ffda1ad58719c3c93072ef1de4f7e867b737",
+          "retrieved_at": "2026-10-01T12:37:27+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000008",
+          "provider": "alchemy_archive",
+          "result_sha256": "487a193f6e92a5c1159e786c232e8391311898f69fd2e31e7e8578439fa25b6a",
+          "retrieved_at": "2026-10-01T12:37:28+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c91574fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96",
+          "provider": "alchemy_archive",
+          "result_sha256": "040abe276e29e47a6f84ea54ffc7e58b6b395e10a5e46a7dfbdd164a62750347",
+          "retrieved_at": "2026-10-01T12:37:28+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39a4fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96",
+          "provider": "alchemy_archive",
+          "result_sha256": "008aa98c239bdb41c493d9051481819c18958609df81b5767509b8f0552d96e1",
+          "retrieved_at": "2026-10-01T12:37:28+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "561145d8c64186049bfeef26724ac8304e3426259ed3ba742bbce95032331e0e",
+          "retrieved_at": "2026-10-01T12:37:28+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xce6170ea245dc8d1f275a710a062b70f125f0110",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "1d2d2ab6665be104f68c833c2944744269fc3d58924640568d9e85fa17bf97f5",
+          "retrieved_at": "2026-10-01T12:37:28+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xce6170ea245dc8d1f275a710a062b70f125f0110",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "1b20faab6bd4f0a28e6dccc40387fbb6bc37cf249914e73abb87378079425035",
+          "retrieved_at": "2026-10-01T12:37:29+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x5ac03061500e0c97862a466a38a7e87fac4ac39d",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "77588c789bcb2f0f13575c06e842f725dd4e21eba212da3b906733fd2f279a62",
+          "retrieved_at": "2026-10-01T12:37:29+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x3c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "fn": "marketIds",
+          "calldata": "0x779a96830000000000000000000000000000000000000000000000000000000000000009",
+          "provider": "alchemy_archive",
+          "result_sha256": "53d3e07e8d259d64928c096fc4471b4caacd7705a8de6aefe66c2cb45aab7779",
+          "retrieved_at": "2026-10-01T12:37:29+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "idToMarketParams",
+          "calldata": "0x2c3c9157d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf",
+          "provider": "alchemy_archive",
+          "result_sha256": "15235b3ac73a7b8e777042976a835cef27d0a809b72d3beb78d3e3c55c59bdca",
+          "retrieved_at": "2026-10-01T12:37:29+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "market",
+          "calldata": "0x5c60e39ad9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf",
+          "provider": "alchemy_archive",
+          "result_sha256": "bf0eafb3d458f398eaaf640012e21f930c269bffb3fa87228d1b573ecc391b53",
+          "retrieved_at": "2026-10-01T12:37:30+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf0000000000000000000000003c6eab22cfc03fc32ad1bf836f2f886a5015dfff",
+          "provider": "alchemy_archive",
+          "result_sha256": "2d9b5e988703d44d7de01fc67a85e252e7213f3f4d8aa65a34eb4dd408d39844",
+          "retrieved_at": "2026-10-01T12:37:30+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+          "fn": "symbol",
+          "calldata": "0x95d89b41",
+          "provider": "alchemy_archive",
+          "result_sha256": "a79a605856980b9ff383aea1a6385a7007813c6b1e9b5f708e1bb5fd53f0d290",
+          "retrieved_at": "2026-10-01T12:37:30+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "5aae0566f3b11c8113a5f6c6e256f8f98c3c539a0dc89698edf830d735de5268",
+          "retrieved_at": "2026-10-01T12:37:30+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x0c13eec9b02cd9d85facc9edf17e71feafc3d8d7",
+          "fn": "price",
+          "calldata": "0xa035b1fe",
+          "provider": "alchemy_archive",
+          "result_sha256": "15cebf9da1f4e6940d5e0f2d9726bffa78cd173a5761968b6d7c83d0967b3189",
+          "retrieved_at": "2026-10-01T12:37:30+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c",
+          "fn": "description",
+          "calldata": "0x7284e416",
+          "provider": "alchemy_archive",
+          "result_sha256": "4cd66e7030e5c34eb788c4b9a611e35569ec965550f46ac06bf5ab1ed07ed209",
+          "retrieved_at": "2026-10-01T12:37:31+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "c669e82f0cd861e379a593f2322061b9fc478bbf562cfd9bc7671b56cb066909",
+          "retrieved_at": "2026-10-01T12:37:31+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xF4030086522a5bEEa4988F8cA5B36dbC97BeE88c",
+          "fn": "latestRoundData",
+          "calldata": "0xfeaf968c",
+          "provider": "alchemy_archive",
+          "result_sha256": "2652351a48613c86105cb9f0879b17543de33d0e9121ed57b5604fadb29cf12e",
+          "retrieved_at": "2026-10-01T12:37:31+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "fn": "description",
+          "calldata": "0x7284e416",
+          "provider": "alchemy_archive",
+          "result_sha256": "305ff371d146a72e0c2e4ebdfdb745e96e7f85727dd7eaf0233c2124ba0befaf",
+          "retrieved_at": "2026-10-01T12:37:31+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "fn": "decimals",
+          "calldata": "0x313ce567",
+          "provider": "alchemy_archive",
+          "result_sha256": "c669e82f0cd861e379a593f2322061b9fc478bbf562cfd9bc7671b56cb066909",
+          "retrieved_at": "2026-10-01T12:37:31+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "fn": "latestRoundData",
+          "calldata": "0xfeaf968c",
+          "provider": "alchemy_archive",
+          "result_sha256": "d1a68f415b1b557e598d0a66099777dbd5ecfa9de91deddb4416a167b84efc0d",
+          "retrieved_at": "2026-10-01T12:37:32+00:00"
+        },
+        {
+          "kind": "api",
+          "provider": "morpho_api",
+          "url": "https://api.morpho.org/graphql",
+          "query": "query($skip:Int){ marketPositions(first: 1000, skip: $skip, where: { marketUniqueKey_in: [\"0xffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc\"], chainId_in: [1] }) { items { user { address } } pageInfo { countTotal } } }",
+          "pages_sha256": [
+            "bbf4fb3f50222fda9d5ccb20152dfdb5ad654cf11935754c1ceda619367ec2bc"
+          ],
+          "addresses": 68,
+          "retrieved_at": "2026-10-01T12:37:32+00:00",
+          "note": "address set only; all amounts read on chain at t0_block"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc00000000000000000000000005b011922348325e7c9ece372560df92ea699886",
+          "provider": "alchemy_archive",
+          "result_sha256": "f8615602853d0c6238004a7a6d6e5a831a8d89e738f44447d33520c92f5327ef",
+          "retrieved_at": "2026-10-01T12:37:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000000954c66cdacfc344069d6e7d158a02492c8ac380",
+          "provider": "alchemy_archive",
+          "result_sha256": "2d343905037267964d5f659a7e4460403a22caca57f0067a60b4f89966600607",
+          "retrieved_at": "2026-10-01T12:37:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc00000000000000000000000010e5b1cf4cdcfe708545bf56b0f14c357dd37a2b",
+          "provider": "alchemy_archive",
+          "result_sha256": "6760738cdbc9be484da66738d423c6b57696596cf118773a351c14e72f62c474",
+          "retrieved_at": "2026-10-01T12:37:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc00000000000000000000000011b734028610e4f3b4d7fdd971e52243470d0234",
+          "provider": "alchemy_archive",
+          "result_sha256": "d6dcd071e6c54e5123b5d179a0f966d6cb5370908f07f29866bf70289e4218d3",
+          "retrieved_at": "2026-10-01T12:37:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc00000000000000000000000013de0cee0b83562cbfd46682e10ffa4e3c5090e1",
+          "provider": "alchemy_archive",
+          "result_sha256": "b7b2307c7557a630a576dc8f488ec69c649876101b61297801b7bced12b445bd",
+          "retrieved_at": "2026-10-01T12:37:34+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000265936cb49db9aea4cb0780153f43981b0f003b9",
+          "provider": "alchemy_archive",
+          "result_sha256": "830eda0bd22873438a82aa553f10d9d20dbcef820702124bfd0c6a1c2310de12",
+          "retrieved_at": "2026-10-01T12:37:34+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc00000000000000000000000036f50a508f39306fc843e53e657ae0a275f7924b",
+          "provider": "alchemy_archive",
+          "result_sha256": "5274ffdebe3c845d7a1475f611a791bf4aff544f5bfcc393c534b136916e0591",
+          "retrieved_at": "2026-10-01T12:37:36+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000004dd4b4ca59e8121c7533c1357f23a11374731131",
+          "provider": "alchemy_archive",
+          "result_sha256": "1e566dbd38bce9327cde674ce7dc1d89a8e77db76201e2ad54f8fc0c2ec41582",
+          "retrieved_at": "2026-10-01T12:37:37+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000006201e621ded9ee58cf2559b322da55b024661d28",
+          "provider": "alchemy_archive",
+          "result_sha256": "d503d531458446c74851ac572313fc1152acd44b423cb04ee6d7fe24022ca1cf",
+          "retrieved_at": "2026-10-01T12:37:39+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000006344fec307f50466646338bc1c4eaf41a38cb93d",
+          "provider": "alchemy_archive",
+          "result_sha256": "65da5fceac54c6d51868a8ac4144c6f046d6e1a8ad3ae53881e8c3450e1891ed",
+          "retrieved_at": "2026-10-01T12:37:39+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000006577d3f10cb64e8b0026486417c484c9359b6581",
+          "provider": "alchemy_archive",
+          "result_sha256": "14fdf5749dcc22be6c9b0d41af5eb476adcee8dcf0bbe3f6f7358d3efec1e275",
+          "retrieved_at": "2026-10-01T12:37:40+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc00000000000000000000000077d173305c85ea16fe01bec278e98fc530a62fe2",
+          "provider": "alchemy_archive",
+          "result_sha256": "5ffde92c8a77a6b04365199c5676c869b03947090d7716cdc076063b35e17e86",
+          "retrieved_at": "2026-10-01T12:37:40+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000007b524b0308a776a7d4e65a2db73bb37881818748",
+          "provider": "alchemy_archive",
+          "result_sha256": "9c97bd2aa84a52697803d2cd3cf9b755fc5e4c4e1efd3dd247d82f134dd08532",
+          "retrieved_at": "2026-10-01T12:37:40+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc0000000000000000000000008c743f9ce7905b1524ef8d31561036bfed352026",
+          "provider": "alchemy_archive",
+          "result_sha256": "7ef3659e8adef738ccce769aec90ea7a6e706cbf1e7cf922ce9240dc68916088",
+          "retrieved_at": "2026-10-01T12:37:40+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000900658bd384081796701efef25cb214e995864ae",
+          "provider": "alchemy_archive",
+          "result_sha256": "09c4f858c9295ed9c1e44add434461b073146ac9cb498c52ba4245daf272178f",
+          "retrieved_at": "2026-10-01T12:37:41+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000950769f9392c55577d9ebf290eb6fa7cad890082",
+          "provider": "alchemy_archive",
+          "result_sha256": "04b4a85fcceeb844bf91836d4ee170ef7c8261de69f786f261d86af40ab8c33e",
+          "retrieved_at": "2026-10-01T12:37:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000966d5fa06eb1a0cc1f1ae7d4cea6f5d9f525cdd8",
+          "provider": "alchemy_archive",
+          "result_sha256": "16c08a0735d66d7486786f82165995d38fa72ec92a81d8fdb89ab030e61b5979",
+          "retrieved_at": "2026-10-01T12:37:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000ae6724408e729c4944badca11d303fafcedc5cb2",
+          "provider": "alchemy_archive",
+          "result_sha256": "c1cc504904f0956d135781cdb78d1466a3022bd5e88b020e6fb82e7cd90dad3e",
+          "retrieved_at": "2026-10-01T12:37:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000b51748a8d0fe87a11fa7dd445f959eff92c1eda7",
+          "provider": "alchemy_archive",
+          "result_sha256": "7027165958414117e704d9d250b085b4c2d11ee2de62bb6d775866cddecae838",
+          "retrieved_at": "2026-10-01T12:37:43+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000c7c883d2bdfb3f0f318a71f7a22a2e1b800c0c47",
+          "provider": "alchemy_archive",
+          "result_sha256": "c556d20a081356898197945041b554bcf4a63986efc4e58d18994a623ebd9451",
+          "retrieved_at": "2026-10-01T12:37:43+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000d1a3c20488899c038b7daae1ede0c6da6c36c326",
+          "provider": "alchemy_archive",
+          "result_sha256": "558fc37bc86957c197f9f6e7ac785c0b5d10fc4f7a21f6be30e665c2a4554550",
+          "retrieved_at": "2026-10-01T12:37:44+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000df876fdf3c7e61c3a1d1554e1374097c105764d8",
+          "provider": "alchemy_archive",
+          "result_sha256": "37fef367c9e8033893124c6d5dfc5806795c49f5bf970c929377b7a29faf9ea0",
+          "retrieved_at": "2026-10-01T12:37:45+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000e15e2c116f621e82c6f3d9c16c7b1575a6754006",
+          "provider": "alchemy_archive",
+          "result_sha256": "8fb9d807d2bd94da0cfcc5ae67a463fd3ea2f7902e43424e4a4879306045dc20",
+          "retrieved_at": "2026-10-01T12:37:45+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000e6bf40e81038050d76d658281ed6bcdf752d23bb",
+          "provider": "alchemy_archive",
+          "result_sha256": "d7a89a0728cd4f584825f26192abab9a6a83f69cc3ae4f05a0b8e19dc5b700c6",
+          "retrieved_at": "2026-10-01T12:37:45+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000ed797f61998b333260db1c2559f501e1ba1e3ac6",
+          "provider": "alchemy_archive",
+          "result_sha256": "76433bf916bca186ae333e274d0fc64d54e483fc52677c28c224dbffc4cc8804",
+          "retrieved_at": "2026-10-01T12:37:46+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000eff0ae5b39271b33f448cd408b51dc8aa72a672b",
+          "provider": "alchemy_archive",
+          "result_sha256": "6b72a6455cf71155544c4047a7af56feb32baccbd3ad73d9c03ee827ffdb6e7e",
+          "retrieved_at": "2026-10-01T12:37:46+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ffd010618ed3cb39bb2c5de0e3e58d3d2ec9f52187a180f29723c31756a939bc000000000000000000000000ffc78398942b2ca13dda784b25ddaa8fbc10fe23",
+          "provider": "alchemy_archive",
+          "result_sha256": "c583edbd7c864aecf006df63901b06bdb5940e6b130883ce77666b18389d82d3",
+          "retrieved_at": "2026-10-01T12:37:47+00:00"
+        },
+        {
+          "kind": "api",
+          "provider": "morpho_api",
+          "url": "https://api.morpho.org/graphql",
+          "query": "query($skip:Int){ marketPositions(first: 1000, skip: $skip, where: { marketUniqueKey_in: [\"0xea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4\"], chainId_in: [1] }) { items { user { address } } pageInfo { countTotal } } }",
+          "pages_sha256": [
+            "b214c0f458e181afa20babc8730b0a78143e3b9ca18b163e99e5d97c1bf022c6"
+          ],
+          "addresses": 45,
+          "retrieved_at": "2026-10-01T12:37:48+00:00",
+          "note": "address set only; all amounts read on chain at t0_block"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd400000000000000000000000012bc3378994d0fabd0cc37199c3d9027ce751711",
+          "provider": "alchemy_archive",
+          "result_sha256": "a47ecdb26aa0b24c870fb39e9c77e12a98834585c6016d63e41fb2a7b0bc4796",
+          "retrieved_at": "2026-10-01T12:37:48+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd400000000000000000000000013de0cee0b83562cbfd46682e10ffa4e3c5090e1",
+          "provider": "alchemy_archive",
+          "result_sha256": "9a2db59a773231ea6ba44a448afd24571373a77b4aa8f687942b11f34b34948f",
+          "retrieved_at": "2026-10-01T12:37:48+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd40000000000000000000000003689c216f8f6ce7e2ce2a27c81a23096a787f532",
+          "provider": "alchemy_archive",
+          "result_sha256": "458be58fc0d485c52933d470b845591f25df6302bb0e5f4a6dcb7b72639aad1c",
+          "retrieved_at": "2026-10-01T12:37:50+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd40000000000000000000000004f87de7d21aef48090958f7342e1f69dff790545",
+          "provider": "alchemy_archive",
+          "result_sha256": "1416efcbd783f52e5b3b628f34bdb074b29a643289be4ea0986774c8ebf42ae9",
+          "retrieved_at": "2026-10-01T12:37:51+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd400000000000000000000000066dbcee7fea3287b3356227d6f3dff3cefbc6f3c",
+          "provider": "alchemy_archive",
+          "result_sha256": "3853249956d8c5afe7b089a501924b68bc642102edc86a52693921944dcba4e7",
+          "retrieved_at": "2026-10-01T12:37:52+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd40000000000000000000000006723f512657fb15858089704d546215913effef3",
+          "provider": "alchemy_archive",
+          "result_sha256": "f2c03eec986a3f1cfa10f0e17ac8c2641adce05a0b5732d8677237dd5c0e1bd5",
+          "retrieved_at": "2026-10-01T12:37:52+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd40000000000000000000000006cc60a0b57bc882a0471980d0e2d4ad7ddf3c4bd",
+          "provider": "alchemy_archive",
+          "result_sha256": "8d37dd1cda9881223bfa81fdfa7a07e8eb224f6f790accac6006df80f7234baf",
+          "retrieved_at": "2026-10-01T12:37:52+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd40000000000000000000000006fdce26944a8d23158ac07f65c52d0d4a6c3b4d8",
+          "provider": "alchemy_archive",
+          "result_sha256": "b2cefb8863d41cf963ddbea98bee47d973249a7031a36d40bce72783f28d90a4",
+          "retrieved_at": "2026-10-01T12:37:53+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd40000000000000000000000009cbe8906ec334aa6fbbce0e27d15db083a1cc945",
+          "provider": "alchemy_archive",
+          "result_sha256": "b59e88d5a4fdd840a8b24b8abbb3986474575f473ce0e2f7b7b74cbfd80773c3",
+          "retrieved_at": "2026-10-01T12:37:54+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000a122687285dc5012141055a801045f069112e7c6",
+          "provider": "alchemy_archive",
+          "result_sha256": "28beb6115bff0530a6f4b6062fd8eff4edeecf28d4c0db5eb3178df282c0c9c8",
+          "retrieved_at": "2026-10-01T12:37:54+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000a56da9bb528fedf8379b02e95fbbdad34d45846f",
+          "provider": "alchemy_archive",
+          "result_sha256": "d6880e6bf4eaece1ca45bdf1c19e69577ccd5c0290fdfe94128b01cffe57e0f0",
+          "retrieved_at": "2026-10-01T12:37:54+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000aa34d20be3f9623ccf5bff53ef4dfa765c3f5dd5",
+          "provider": "alchemy_archive",
+          "result_sha256": "4b97f8f7d53008961a43157e0309ab9394c878df162b996c3960e6cc6b153644",
+          "retrieved_at": "2026-10-01T12:37:55+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000c2c89a0216d4e2722d40e90a40bf6e483bfe7f5f",
+          "provider": "alchemy_archive",
+          "result_sha256": "caa774f00a4e9fc06c56c54e431aabb07809486905585c79c0601c63b6a556db",
+          "retrieved_at": "2026-10-01T12:37:55+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000c936e848688c9f035fa0e7a0e4dbcf26a01245f3",
+          "provider": "alchemy_archive",
+          "result_sha256": "f477c08563878bdc41624dbbc5f2f8d757372631b4c3c5cbc02471adb3c5648b",
+          "retrieved_at": "2026-10-01T12:37:56+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000f0bb20865277abd641a307ece5ee04e79073416c",
+          "provider": "alchemy_archive",
+          "result_sha256": "9736cafccb07ad1f54a5de3fff34d4d956326d879fa39e452cc833428a6ccd9b",
+          "retrieved_at": "2026-10-01T12:37:56+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000fb9776de51a24eb75e11110fae659e54b346658f",
+          "provider": "alchemy_archive",
+          "result_sha256": "32512a1e9afa31f7c7179d1a368e5fc59ff569ba3752ebcf14666030f8c12f1b",
+          "retrieved_at": "2026-10-01T12:37:57+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062ea4bfb18df0ee6bffb7b3f0270899a8adb92ab6b684709634c8276128813cfd4000000000000000000000000fef37be95be608ed7277f777d8ba877ad70df125",
+          "provider": "alchemy_archive",
+          "result_sha256": "f8c983739f693d158fa0cd0131d70edf80705c6ae31dc44174e6f7ac4b2aa4a2",
+          "retrieved_at": "2026-10-01T12:37:57+00:00"
+        },
+        {
+          "kind": "api",
+          "provider": "morpho_api",
+          "url": "https://api.morpho.org/graphql",
+          "query": "query($skip:Int){ marketPositions(first: 1000, skip: $skip, where: { marketUniqueKey_in: [\"0x88abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d\"], chainId_in: [1] }) { items { user { address } } pageInfo { countTotal } } }",
+          "pages_sha256": [
+            "5818503b25894c60be083c47f798abe097efa8bff4a1b83766b3e862f484fb2f"
+          ],
+          "addresses": 49,
+          "retrieved_at": "2026-10-01T12:37:58+00:00",
+          "note": "address set only; all amounts read on chain at t0_block"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000000313c149ab341e8a3695edc472c8723f27379315",
+          "provider": "alchemy_archive",
+          "result_sha256": "c2ad63b0cd499020d5f54df08c32382330f0c7fa2a968fe43c74dc39a414ff5b",
+          "retrieved_at": "2026-10-01T12:37:59+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000048060a5d996d20997e80f5b082de8ce5da3f852",
+          "provider": "alchemy_archive",
+          "result_sha256": "da0f4d072361d0c66c9b3324066cc132463e98e4bd7f52ad735f93d91807fddb",
+          "retrieved_at": "2026-10-01T12:37:59+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000000bd43047da61afc9514eb1d24cdd49de6f02207e",
+          "provider": "alchemy_archive",
+          "result_sha256": "09f700bdc8a6053c8fc92e937c5548ce89b444de3b347e03cacf61cdf5e0e6ed",
+          "retrieved_at": "2026-10-01T12:37:59+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d00000000000000000000000013de0cee0b83562cbfd46682e10ffa4e3c5090e1",
+          "provider": "alchemy_archive",
+          "result_sha256": "e94c0228b2d97477139bf43c63c404e4c4d7e668625899c5551d23931db5cf4e",
+          "retrieved_at": "2026-10-01T12:37:59+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000167b76205b72e1df1631047ff67eda51fb43a781",
+          "provider": "alchemy_archive",
+          "result_sha256": "f115c60ee4bf9f8b9a4baab403279239eae1cc8eff1ccf4e4d2a5d3ac5edaf0d",
+          "retrieved_at": "2026-10-01T12:38:00+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000004012f53a46f552f918e3c72892f8d53f78d0b9d9",
+          "provider": "alchemy_archive",
+          "result_sha256": "0e33a84150deb24a858b8725daced30bb367233540e7b0175bb6ca64fe74de48",
+          "retrieved_at": "2026-10-01T12:38:00+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000006735554964e7dec44dcd6ce3538fe0e90d262365",
+          "provider": "alchemy_archive",
+          "result_sha256": "77f0b5a8a0f93f88380328a3efd6a66b766c6d09d3c71cfb50c37ec8ef5daa4f",
+          "retrieved_at": "2026-10-01T12:38:02+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000006fdce26944a8d23158ac07f65c52d0d4a6c3b4d8",
+          "provider": "alchemy_archive",
+          "result_sha256": "c755c58f3424938747bfe3920077140fbd1298a360c78affb0528128a617cb1c",
+          "retrieved_at": "2026-10-01T12:38:02+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000007a2d4f0cc325120a62c9a35b9ec4322aff65deca",
+          "provider": "alchemy_archive",
+          "result_sha256": "ec7f79be6f876aee6d04dfd291f88f92a18eece4d0fedacdcca6852f496305b2",
+          "retrieved_at": "2026-10-01T12:38:03+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000007a738dae1854009d1dccee25e3b5a7c1764a9b2e",
+          "provider": "alchemy_archive",
+          "result_sha256": "a24529928fb14fa5e2556b7f55938f012e74fab6124c65b71cecca5d2727ef04",
+          "retrieved_at": "2026-10-01T12:38:03+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d0000000000000000000000009eabbd2c33f4f519793920355774b388925a922a",
+          "provider": "alchemy_archive",
+          "result_sha256": "cea79da31f887ee91d2d6f4569e7b8b5045b26e8aea8973b9cbb71e7bd56343a",
+          "retrieved_at": "2026-10-01T12:38:05+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000a9ca0d05594d15c8d66f0932cee5accc6eaef6ee",
+          "provider": "alchemy_archive",
+          "result_sha256": "939d7bbe7237513d8475b20f857fd708ae98c882ceae31753d5f800a82689429",
+          "retrieved_at": "2026-10-01T12:38:06+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000b5ac0a44afa382c4fbf94ab168f108aa1721c436",
+          "provider": "alchemy_archive",
+          "result_sha256": "c90f82198c1b63e3738b68744d6f7147a3a10caafafd527207dd7204afd68fda",
+          "retrieved_at": "2026-10-01T12:38:06+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000b725533606e9d0b4a07ac2b8bd477353aa8b509b",
+          "provider": "alchemy_archive",
+          "result_sha256": "f53923573c43e7f96dc3a8723b10b6b309cdeb4aec68445deeaedf6310fc57a5",
+          "retrieved_at": "2026-10-01T12:38:06+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000c9fb38d950e6ea506b2baf5227e98fee2569ec77",
+          "provider": "alchemy_archive",
+          "result_sha256": "78e3f340c87364fff07a60bb6b1f9f3c235ecee54c6abb0102866c766d7a513a",
+          "retrieved_at": "2026-10-01T12:38:07+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000ee8d8a9af4b02c97be9518a0bb6b29fc7d0cbee6",
+          "provider": "alchemy_archive",
+          "result_sha256": "97abf6a706b0d737aa67be229c0e05cf629f61cfce7b8a8d3136dc77c9393497",
+          "retrieved_at": "2026-10-01T12:38:08+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206288abdf8693e663144c3544b9442e9b04520016d6ebc57aa76424c00ab1683c9d000000000000000000000000f66f5ef968cac40ce9ae1086008ac88c157dcf82",
+          "provider": "alchemy_archive",
+          "result_sha256": "ba092efaaf53cc5583b987e0769f45a6ef62e5c4c707f4f9477eb1093c75950e",
+          "retrieved_at": "2026-10-01T12:38:08+00:00"
+        },
+        {
+          "kind": "api",
+          "provider": "morpho_api",
+          "url": "https://api.morpho.org/graphql",
+          "query": "query($skip:Int){ marketPositions(first: 1000, skip: $skip, where: { marketUniqueKey_in: [\"0xc0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394\"], chainId_in: [1] }) { items { user { address } } pageInfo { countTotal } } }",
+          "pages_sha256": [
+            "f4de4626d21e4aecb6886788102b8086f5163b14431daf42cec00ee96a5a5270"
+          ],
+          "addresses": 82,
+          "retrieved_at": "2026-10-01T12:38:09+00:00",
+          "note": "address set only; all amounts read on chain at t0_block"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c30403940000000000000000000000000ab5f147115532394aa3982a5c8417f6e1abbb41",
+          "provider": "alchemy_archive",
+          "result_sha256": "c861eb4971de071fbd96c9353d97545d586e5722a68a5db625f44755f67ecf9d",
+          "retrieved_at": "2026-10-01T12:38:11+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c304039400000000000000000000000013de0cee0b83562cbfd46682e10ffa4e3c5090e1",
+          "provider": "alchemy_archive",
+          "result_sha256": "ab1ac0f5d946848fba068202802cc293af85c096e2c67660edfe6da5c2363ab2",
+          "retrieved_at": "2026-10-01T12:38:11+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394000000000000000000000000185440a8dd60b8a99101aa7f414f75d78f68a5cc",
+          "provider": "alchemy_archive",
+          "result_sha256": "abc47688567108949252bec6796b59d859055cfc0c1aae328506e756c36aa7ed",
+          "retrieved_at": "2026-10-01T12:38:12+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c304039400000000000000000000000078a508ce92a7ce18bc42f309922f4d39d0d6a439",
+          "provider": "alchemy_archive",
+          "result_sha256": "f499405fa7d5cb534b5f370bd2cfc45258f26b7fab200619e14c7080200bd69a",
+          "retrieved_at": "2026-10-01T12:38:18+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c30403940000000000000000000000008933850c117baf7b6423fbb996b4efa23b67f64a",
+          "provider": "alchemy_archive",
+          "result_sha256": "826bea0ef1d254a63bde0c2e40afce3644f7e0a8e6637730b2f1b9dd2b2dc98f",
+          "retrieved_at": "2026-10-01T12:38:20+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394000000000000000000000000a765a629f11f538f6d67e3fdf799baed1506017d",
+          "provider": "alchemy_archive",
+          "result_sha256": "ee352f9c1c62be838934601d6c786dc5f7633d49d4047d895cd9c774626450e8",
+          "retrieved_at": "2026-10-01T12:38:22+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394000000000000000000000000c693b4ffb338579467a541b2bf267b1955870920",
+          "provider": "alchemy_archive",
+          "result_sha256": "2af539466d79aaeef72270fdd8db185be0a4d14e92de274532b2bee91475a17f",
+          "retrieved_at": "2026-10-01T12:38:24+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394000000000000000000000000d00a7400024203a3f3cba5ce6458272bbb1487cf",
+          "provider": "alchemy_archive",
+          "result_sha256": "a2cab9da1c3b25565c1dc99d30224cbe2bb6b303e705110181d9ae401692ebf6",
+          "retrieved_at": "2026-10-01T12:38:24+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394000000000000000000000000d1a1c248b253f1fc60eacd90777b9a63f8c8c1bc",
+          "provider": "alchemy_archive",
+          "result_sha256": "77608b97e9a2caa5c6b5aa484798e5835fc04ce869669a0d2ae022853c87245a",
+          "retrieved_at": "2026-10-01T12:38:25+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062c0ae375fd761ff19b3f04de5534c0f1ec110f80e1c2ede27c42c1c43c3040394000000000000000000000000fa152ec2f8e7cb4ac5eebc17b83d0b1a9aadd656",
+          "provider": "alchemy_archive",
+          "result_sha256": "e95f852c4ea4b7263444aa60ff21461720f1e7b810e034708609c763041a7d7e",
+          "retrieved_at": "2026-10-01T12:38:27+00:00"
+        },
+        {
+          "kind": "api",
+          "provider": "morpho_api",
+          "url": "https://api.morpho.org/graphql",
+          "query": "query($skip:Int){ marketPositions(first: 1000, skip: $skip, where: { marketUniqueKey_in: [\"0x15bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32\"], chainId_in: [1] }) { items { user { address } } pageInfo { countTotal } } }",
+          "pages_sha256": [
+            "2663aeb1a07d25345cf35559898d2f087dd949de82064f2f7d634a2bc4628d13"
+          ],
+          "addresses": 39,
+          "retrieved_at": "2026-10-01T12:38:28+00:00",
+          "note": "address set only; all amounts read on chain at t0_block"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000000774b5b15b0cee5e2e14814ccf4d4611ff78ccf5",
+          "provider": "alchemy_archive",
+          "result_sha256": "1ef462dacf6dc120e55b28161b541d313640552debfd0e834645bf9f5ebcd791",
+          "retrieved_at": "2026-10-01T12:38:28+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000001afc084366481cd4e27bb22f9eb5e8afebabc0df",
+          "provider": "alchemy_archive",
+          "result_sha256": "d7fe0426386b4a296c2e7c18108e140061351c9e9fa65532ca0a5e9d238dd6cd",
+          "retrieved_at": "2026-10-01T12:38:29+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000295df6b70f4ed2be704bd802a4d805fe700bd7e9",
+          "provider": "alchemy_archive",
+          "result_sha256": "a1f80a43c118bd0022d57d0a39e7aa00635b6ffbf71041af2c3b465e804f20e4",
+          "retrieved_at": "2026-10-01T12:38:30+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000002cb2d97db0703a998aa5fb9bc6e4c5aea14e97cf",
+          "provider": "alchemy_archive",
+          "result_sha256": "3a300c744d92c5ef1adb4dd424e7d30397f32a2ed18824a91a9b12d312139085",
+          "retrieved_at": "2026-10-01T12:38:30+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000005144f5b9e4f4413e4194ca23455c163f0ff0180f",
+          "provider": "alchemy_archive",
+          "result_sha256": "ddc14a8108798b30329d461794f8a8fa766de0b6b0a3f3cd1ea8a4d8f759e744",
+          "retrieved_at": "2026-10-01T12:38:31+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec3200000000000000000000000074453c98f5cb5a4c1f1617baa7e98825dcaf3d13",
+          "provider": "alchemy_archive",
+          "result_sha256": "ba8ca32a3e537dde88ed13efb2ba0949dc70f8f4f7104cf95e00ece216a97ced",
+          "retrieved_at": "2026-10-01T12:38:32+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000007bddca12c91a62474c9475abc79c8361473f56a5",
+          "provider": "alchemy_archive",
+          "result_sha256": "1c6e63d1f757cf99c47c2d9c927677af2f55fc51d067319fc8733964d6dec50d",
+          "retrieved_at": "2026-10-01T12:38:32+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000007fb9f8f775e3ff458ce5d9d146f36e9e4639205e",
+          "provider": "alchemy_archive",
+          "result_sha256": "011aa84c2f5ca3fd5b81cba24b642a54b4be424b97f21398b1fc816081ea6b55",
+          "retrieved_at": "2026-10-01T12:38:32+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000008e2192b6f3973cff6db503974c97dfbc08753a57",
+          "provider": "alchemy_archive",
+          "result_sha256": "520b5e914bb957f6474df0b4411c0d64815e403b9fbeab90907234368379f5ce",
+          "retrieved_at": "2026-10-01T12:38:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000008e8eeadbf781c39cfa41f7b1668ecf08489399ec",
+          "provider": "alchemy_archive",
+          "result_sha256": "22a685b4f5c345913358555719dd784e956c1397ccef1739271536735a79fa36",
+          "retrieved_at": "2026-10-01T12:38:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec320000000000000000000000008fd589aa8bfa402156a6d1ad323fec0ecee50d9d",
+          "provider": "alchemy_archive",
+          "result_sha256": "ec5120f03a11f00c52b1aeffa807967e77941f1bacbb050cbc9645813b892082",
+          "retrieved_at": "2026-10-01T12:38:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000adf4ce016ded37cab12842bb6f8f4665ec14bae9",
+          "provider": "alchemy_archive",
+          "result_sha256": "87d4776ebf6f9a4902f6dc000a37de6645b7916e3d18825f0f52fd6cf374fe2a",
+          "retrieved_at": "2026-10-01T12:38:33+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000b7210a359cd2034126b8b2c8b95e748f04fffa38",
+          "provider": "alchemy_archive",
+          "result_sha256": "ca1f81810df1186eeeed126ba677ca71a5604bdadaa85c54ff6d37dff43111f8",
+          "retrieved_at": "2026-10-01T12:38:34+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000b816cadb97c8f61c63b96ef7863bf6b219b7a353",
+          "provider": "alchemy_archive",
+          "result_sha256": "a961ae5bba3fcd9c9b30cb0543e3d64d3b49582d1005aecbebdae405c9f8cd11",
+          "retrieved_at": "2026-10-01T12:38:34+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000bec8fb4239dd818f8da4a8d18a5a50685715bc69",
+          "provider": "alchemy_archive",
+          "result_sha256": "55f6263ec22672b06524c7fd5cc1d502ebddcf5434d9ae204fe1011f65d92f83",
+          "retrieved_at": "2026-10-01T12:38:34+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000c509f65e91e35cd7c4dc242c827fa6ca7c35da6b",
+          "provider": "alchemy_archive",
+          "result_sha256": "488b924ea445dbfe481795f25790a61194f2c80cc1e4307bcee00515b22c5b2b",
+          "retrieved_at": "2026-10-01T12:38:35+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000cbc59905843147b0928a38b970f41fa8ccde7312",
+          "provider": "alchemy_archive",
+          "result_sha256": "663511422d9b2ec7ea1eb0b76ad085e434dc431e6d24c04ff6e7a00b30a98cc4",
+          "retrieved_at": "2026-10-01T12:38:35+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000d43d5c6042d13628e0556e85cb3127cd897a9420",
+          "provider": "alchemy_archive",
+          "result_sha256": "4abc1184f455b2438c139344edf59d2f5ace8ddec28b62acee5b3a948fba8c3d",
+          "retrieved_at": "2026-10-01T12:38:35+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c5206215bb2a6af0c909eed19fb1f2ceeead34ecbdcba626de752c6b09389ee14eec32000000000000000000000000ed51e879035b8408aff70525f1c651e586f705ca",
+          "provider": "alchemy_archive",
+          "result_sha256": "32787fbc8532189fd9c9387e42d9a8b644176ddf6f36b836f1984d39a54140bc",
+          "retrieved_at": "2026-10-01T12:38:36+00:00"
+        },
+        {
+          "kind": "api",
+          "provider": "morpho_api",
+          "url": "https://api.morpho.org/graphql",
+          "query": "query($skip:Int){ marketPositions(first: 1000, skip: $skip, where: { marketUniqueKey_in: [\"0x4fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96\"], chainId_in: [1] }) { items { user { address } } pageInfo { countTotal } } }",
+          "pages_sha256": [
+            "53f5d83f02b22671d2a979203e07530758413ad7fb393774895bcbed2bc19788"
+          ],
+          "addresses": 71,
+          "retrieved_at": "2026-10-01T12:38:37+00:00",
+          "note": "address set only; all amounts read on chain at t0_block"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000004835da4b30ac297b404bae2ff59cb7ecfa9ff69",
+          "provider": "alchemy_archive",
+          "result_sha256": "1e6962c4fb1caa042301637c4adcbd4155804a7ae22add42d64b185072cd21a9",
+          "retrieved_at": "2026-10-01T12:38:37+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000000c3aa718190502c8ffdfbf346fe68e8e7f5ffcc4",
+          "provider": "alchemy_archive",
+          "result_sha256": "88d4d694526aeddc09fee619da809f11e02110ecfb9f06bcbb6c8c3496bc20cf",
+          "retrieved_at": "2026-10-01T12:38:38+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000017288d596fe1156296515cb1f60d0432b6d32f83",
+          "provider": "alchemy_archive",
+          "result_sha256": "da87b97d068d8bc7b47ef8f4e31da2b495080d8217111c6d0063d188356aa930",
+          "retrieved_at": "2026-10-01T12:38:38+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000001a4c1815bb3ad470ad5fed5885f4df4ce32224a1",
+          "provider": "alchemy_archive",
+          "result_sha256": "510a9693c87631712dbb1349715a2c7e6f90d12ac69a896f131529c459d6ad59",
+          "retrieved_at": "2026-10-01T12:38:38+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000002b6fff88721462e4b854617204fe6cf4a9490d94",
+          "provider": "alchemy_archive",
+          "result_sha256": "97c8a6f01114abcd855e725fc64b85600d82e104c37782755cc2be56470f817d",
+          "retrieved_at": "2026-10-01T12:38:39+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000002c9297896f609718fd2feecfaca019cfd8d2d1b7",
+          "provider": "alchemy_archive",
+          "result_sha256": "7bd19e9c29d3507175276e4e023130d91f271a8087d0136a96dd2e7a8a372c5f",
+          "retrieved_at": "2026-10-01T12:38:39+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000032045895cca03b3dc29f5cbeee649ccee01d8529",
+          "provider": "alchemy_archive",
+          "result_sha256": "bbec0f77eba95be11d7e58c64e9c43cca408ab17dd65fba4f4e2b26d97849354",
+          "retrieved_at": "2026-10-01T12:38:39+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000033923d4093455f3137d21ade12d9ed7dab25640e",
+          "provider": "alchemy_archive",
+          "result_sha256": "63e2d21c4c81791324a781d747d124947469330a848f03f07a9568dcc540cddf",
+          "retrieved_at": "2026-10-01T12:38:39+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000035b275c4f8ac2240bf9c63dcd352ed0190b81f3a",
+          "provider": "alchemy_archive",
+          "result_sha256": "b9cc33c43c18b955faca46563291243aeaa3e04339c30cc98893849b9f42351a",
+          "retrieved_at": "2026-10-01T12:38:40+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000003815376c155d47d62da969d50729b59d903c90d2",
+          "provider": "alchemy_archive",
+          "result_sha256": "b2c06201694b60dca86edd9b622f11722e1a4a49bdec965d1c23c998062e5dd2",
+          "retrieved_at": "2026-10-01T12:38:40+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000055055f0efe364d103c43bb84af01219b0fd356b4",
+          "provider": "alchemy_archive",
+          "result_sha256": "bfe40f4b23e95b31df69bf8b1ff1ad088dc1844c7aeb38ff870b19ae275d712a",
+          "retrieved_at": "2026-10-01T12:38:41+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000005c01d3da65b091542b8302d7efb7baf4c73a0a78",
+          "provider": "alchemy_archive",
+          "result_sha256": "88c9589fe778ea424abc06dd1d89a293c54f6e325a13256dcadefa6a5bc4f3f3",
+          "retrieved_at": "2026-10-01T12:38:41+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000005f25e9a8143f0f563d33553ea7a01e05f6c7d0ba",
+          "provider": "alchemy_archive",
+          "result_sha256": "cb6f87d013730a1d6f5ce011417de93ab6800bf690b630f49d91ded4fc892af0",
+          "retrieved_at": "2026-10-01T12:38:41+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000062578fcb83d20cf3c6904d48f2c2944a438043c0",
+          "provider": "alchemy_archive",
+          "result_sha256": "29062b33afff0cb1be028625dff7531b950fe83e6ed290b235d9b0893f9ea807",
+          "retrieved_at": "2026-10-01T12:38:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000639aae6253480eed8d68813efb9e3825c1bf402c",
+          "provider": "alchemy_archive",
+          "result_sha256": "159921cef05e8f5d28b34bf699a08630b832a17b5cbad94612b1733846104654",
+          "retrieved_at": "2026-10-01T12:38:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000065f8c03af542a3dee7845e4e6a2d72a27e8651b9",
+          "provider": "alchemy_archive",
+          "result_sha256": "fa093b8fbcf48efa59c86991eb00458c00bd9db7756e1930f7c74441b6cb94b3",
+          "retrieved_at": "2026-10-01T12:38:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000072bed0bfe35ad16c84ba0882ff7a40c0251bb742",
+          "provider": "alchemy_archive",
+          "result_sha256": "14cad487743b5b2d4e104add957959d7ff8319a6342f617255c6c5db64281e7c",
+          "retrieved_at": "2026-10-01T12:38:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000007864490e419dd4b81887e045faa3e785aace7ac2",
+          "provider": "alchemy_archive",
+          "result_sha256": "6ab0aee9be0a358215e196d0afb6beb5abd40d26b652fd61216c4199f9d4e0bb",
+          "retrieved_at": "2026-10-01T12:38:42+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000873a00afc1d83be47f3c753cb0dacdaf557abf11",
+          "provider": "alchemy_archive",
+          "result_sha256": "711cd292e0b8b83b266e97de28302bd39e6bf1686e36f56301db9cc906718365",
+          "retrieved_at": "2026-10-01T12:38:43+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000087daff2cab082a09400a4eb28449afaf0b09b21a",
+          "provider": "alchemy_archive",
+          "result_sha256": "511d3b730c5856fa3c9f7a5415d75bd49c4cbeaacdc0c5abcf71ee72b8eef554",
+          "retrieved_at": "2026-10-01T12:38:43+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000089245ac08e10664383ed0ccd89cd62b61ce9d5f7",
+          "provider": "alchemy_archive",
+          "result_sha256": "a6aea5b41f6989c3641445a06550d49a3e7615eac871e303b849c22d7848f45a",
+          "retrieved_at": "2026-10-01T12:38:43+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000008b6541bc175adaa9d7795c08c8bdce0adb4111f5",
+          "provider": "alchemy_archive",
+          "result_sha256": "0d93c5195fa106f32a370926e07282080bbf4af36db741b2c115746f7eb99300",
+          "retrieved_at": "2026-10-01T12:38:43+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000008cbb06bca53189c04c0ab830a35b4688d1fc065f",
+          "provider": "alchemy_archive",
+          "result_sha256": "1f8f3354e7b3c7e72b040c8d835c605b61c3d0f18c90236ca3238b65657fdbd8",
+          "retrieved_at": "2026-10-01T12:38:44+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d960000000000000000000000008ddd16541a7738f9e4cf267bb21db53d4101eeaa",
+          "provider": "alchemy_archive",
+          "result_sha256": "5b2482e79faa4f0124f3249c695739d0e84a3ff5679fbde0e5a30ab2ff1c0264",
+          "retrieved_at": "2026-10-01T12:38:44+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000095349a7c21b031f2cb5b902cf504ca076824ce6b",
+          "provider": "alchemy_archive",
+          "result_sha256": "620c70cab497aa3a74990d3ea74d8529bd2af8fdac24c9589f5ecc963486ca5a",
+          "retrieved_at": "2026-10-01T12:38:44+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d9600000000000000000000000096d8d452ad0d8e9124c6a4ebc6c8405192ce46bd",
+          "provider": "alchemy_archive",
+          "result_sha256": "3993426d7dc042701a7814b0fe9a4916c1a328c93a0c634ca295e44cffe2e0d9",
+          "retrieved_at": "2026-10-01T12:38:45+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000992592e073aa9b98daed79ee05c4af832e1d0abe",
+          "provider": "alchemy_archive",
+          "result_sha256": "20c0adc8c9106946770bf79cabc76f2b124b344548c6bd2af40d918d25baa008",
+          "retrieved_at": "2026-10-01T12:38:45+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000a0e2448acdb408ad4c243360f701297daebd3165",
+          "provider": "alchemy_archive",
+          "result_sha256": "d93756e4d13faf9f685c593108d11ce960095164b1da3aa7197b8777c56dbd9d",
+          "retrieved_at": "2026-10-01T12:38:45+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000a7a6e2224b9ebff6a45b4e7eb996e13645e83a01",
+          "provider": "alchemy_archive",
+          "result_sha256": "53891541f6863bed3b31565694428ad35b05671a583e4ff9799e73f38b0a8fd9",
+          "retrieved_at": "2026-10-01T12:38:46+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000aa1414d4431fd76a6b6b0bf577508473b8c08b50",
+          "provider": "alchemy_archive",
+          "result_sha256": "bfe0f4a8e8654ccbb19aeb0087e60a0b758ef675c5e2f7b0b1c4976581586044",
+          "retrieved_at": "2026-10-01T12:38:46+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000aacd87a6cda9ffe7a4acbfda3b7141189c6e6fe5",
+          "provider": "alchemy_archive",
+          "result_sha256": "3048c665cea15fa8e3a4b4cfdb281b0881d475a03b6ce78fbfd811537f63ea88",
+          "retrieved_at": "2026-10-01T12:38:46+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000acfc16dfff5a8d0e46515f820f113353cdee7a77",
+          "provider": "alchemy_archive",
+          "result_sha256": "d24c05ac405fde69d3b9f7a46f49ed04d20f4f0db79407b8bc4f6fcf0f77d617",
+          "retrieved_at": "2026-10-01T12:38:46+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000ade6b063077d7156ba541bbbbe015fda01c7f0e8",
+          "provider": "alchemy_archive",
+          "result_sha256": "5f9d767dba285b65a931f78cd151f8d82e43ea5bcfda9465db5b31a7fc688f84",
+          "retrieved_at": "2026-10-01T12:38:47+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000b1127be05282d73a055addff6535f1717bb73eaa",
+          "provider": "alchemy_archive",
+          "result_sha256": "55f68074ee44c1c9bf7cf3def7342bdf0d3bc047529a06e451a4db4531ac2e1e",
+          "retrieved_at": "2026-10-01T12:38:47+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000b3ba88ee0d7e3a368ea9614e3032201d4c30abbb",
+          "provider": "alchemy_archive",
+          "result_sha256": "a9300277cdb6da7874356a04d0dd9fb4bf9679d68fd7e9c9ed530aa158b5f3ec",
+          "retrieved_at": "2026-10-01T12:38:48+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000c03bd316440e4e8fd2783bb2ae957cac1e4049fb",
+          "provider": "alchemy_archive",
+          "result_sha256": "57577cbe6c871d2bf50e06c1216b72bf99892f8e423405bdbb838df00b6d794d",
+          "retrieved_at": "2026-10-01T12:38:48+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000c328ba863e95fccc1194656e9f151e9a1b5b0799",
+          "provider": "alchemy_archive",
+          "result_sha256": "ce1d360fd01577d47e50df6bdc2dc2908836fb541ab94611cd2688ac6291cc8b",
+          "retrieved_at": "2026-10-01T12:38:49+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000c380adc6dae4cf7af8d09f953e9f190dcef583aa",
+          "provider": "alchemy_archive",
+          "result_sha256": "67e166189b6d280fe0bd0560fc4f3cf733ad07bb1d0a72ba03cb8679b334a3b1",
+          "retrieved_at": "2026-10-01T12:38:49+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000c9f816a1d72041784f4a073aea91a928c8f34c62",
+          "provider": "alchemy_archive",
+          "result_sha256": "31b8c44d9d7659bdded5336b4ac969fd841bce5bc7ff501a8f36102cfda3ef49",
+          "retrieved_at": "2026-10-01T12:38:49+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000cc80a8302aee76786d193e4660db666c6245ba09",
+          "provider": "alchemy_archive",
+          "result_sha256": "7f6d741b7ab4a3c1f03beed1e5b5ff45aa6c515e72b577dbcf68b0adb03dff08",
+          "retrieved_at": "2026-10-01T12:38:49+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000d22152f3f9cf638d7b831baf46a94e106be7cdd9",
+          "provider": "alchemy_archive",
+          "result_sha256": "313c0c07bae18c61fdb78b7eed094fe785362a7efc81fb09419ed10b10980f60",
+          "retrieved_at": "2026-10-01T12:38:50+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000d9fb4ccfde03796607d67e057de32ebdf34f98d6",
+          "provider": "alchemy_archive",
+          "result_sha256": "16e96d4f9ccb92a49b3158c8f66206ecc6e4b4fada3b786dba95266bf1beff96",
+          "retrieved_at": "2026-10-01T12:38:50+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000dba40e73582e646bc72ef1587fd5ebe3e23b49fc",
+          "provider": "alchemy_archive",
+          "result_sha256": "7a3d64256c627a37ea1780fc74c0b6b0e5b4262b8980d2dd4e39c198cc3a6bb3",
+          "retrieved_at": "2026-10-01T12:38:50+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000e58931528cdd8e47d1f7135c3c2c1cb299bf3195",
+          "provider": "alchemy_archive",
+          "result_sha256": "0773ea3b17f38ca2963e7d6693421b7036e6dc270422937ce41b4798cd151136",
+          "retrieved_at": "2026-10-01T12:38:51+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000e778c4bbface411edf56ddb3b919443e06cb021f",
+          "provider": "alchemy_archive",
+          "result_sha256": "6451ae42acfcd1062c58599404458aa893dbc2b6297e888ad601e9af90c1757c",
+          "retrieved_at": "2026-10-01T12:38:51+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000edb7b1e92b8d3621b46843ad024949f10438374b",
+          "provider": "alchemy_archive",
+          "result_sha256": "f2c84da88a4c6ed5c62e7117f69b90a0b462a617afe9b87c6e135f2f95d09582",
+          "retrieved_at": "2026-10-01T12:38:51+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000f01c953ca59c1b88b0494905907ea95ea9fe14ec",
+          "provider": "alchemy_archive",
+          "result_sha256": "220c733514df6f5f93fa1490b03ef43c7d14a10e46fbbbaecdba8fbb5bdf3313",
+          "retrieved_at": "2026-10-01T12:38:51+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000f44c045cab762a947da188bc11a9b0483bd33c24",
+          "provider": "alchemy_archive",
+          "result_sha256": "38c405bcb72c509b741607a2a915a8bde6b41ba04c35a84cfe6fcb99dec0a23c",
+          "retrieved_at": "2026-10-01T12:38:52+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c520624fa31e3f8ba345227d44e1cf48559eea53a90dd5311dc006984c060f2f311d96000000000000000000000000fa25b46dbaa5f35674124679cba7f4bee9083afd",
+          "provider": "alchemy_archive",
+          "result_sha256": "691da8882f8ff3348556063092e21ff1b8f06ad84299341ee717838a0a685abf",
+          "retrieved_at": "2026-10-01T12:38:52+00:00"
+        },
+        {
+          "kind": "api",
+          "provider": "morpho_api",
+          "url": "https://api.morpho.org/graphql",
+          "query": "query($skip:Int){ marketPositions(first: 1000, skip: $skip, where: { marketUniqueKey_in: [\"0xd9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf\"], chainId_in: [1] }) { items { user { address } } pageInfo { countTotal } } }",
+          "pages_sha256": [
+            "2fea29d36bf95368fdc259f8312579e423283864a2c8efd9ebc1efc8a383ba79"
+          ],
+          "addresses": 15,
+          "retrieved_at": "2026-10-01T12:38:53+00:00",
+          "note": "address set only; all amounts read on chain at t0_block"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf000000000000000000000000080ccea8654fd4ff80b81e46cff2278689d88fb0",
+          "provider": "alchemy_archive",
+          "result_sha256": "986e00aef6ed278a29cb4d773a8b731c9b0cc55a1dc5d6021324ccaf2aaed91d",
+          "retrieved_at": "2026-10-01T12:38:53+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf0000000000000000000000001d9c4116e5784036dbd15bced8aff88970b4a598",
+          "provider": "alchemy_archive",
+          "result_sha256": "743534be9e6ab21830d381dbb8329496c20668466da7062a796d7e9acbac3d0c",
+          "retrieved_at": "2026-10-01T12:38:53+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf0000000000000000000000002156f29d64f81701b58877129006e8b1964149b6",
+          "provider": "alchemy_archive",
+          "result_sha256": "da3013523648e7e417e4ebf415edebddc4d46dfe3c98ac0c562190002d2adadf",
+          "retrieved_at": "2026-10-01T12:38:54+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf00000000000000000000000055d1a9a897f7ef7041b0f1ec9a6aae9978992708",
+          "provider": "alchemy_archive",
+          "result_sha256": "b9d6b112e88d6cdd1c1ad3cd954e8b16ff52d6a9daa68d10d7b7d3b78f594676",
+          "retrieved_at": "2026-10-01T12:38:54+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf0000000000000000000000006d3b90747dbf5883bf88ff7eb5fcc86f408b5409",
+          "provider": "alchemy_archive",
+          "result_sha256": "341210c36639d40ad4dc2aaf28fdf64393b3eb986eb9309e9b3ab77bad0ea0b5",
+          "retrieved_at": "2026-10-01T12:38:54+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf0000000000000000000000008c8b97c3870c0307a57cab3d47f4f5ca24eee137",
+          "provider": "alchemy_archive",
+          "result_sha256": "586b907173dd4019308375721f065b06933ff5a57bcbbb94be0608c8493ebf49",
+          "retrieved_at": "2026-10-01T12:38:55+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf0000000000000000000000008d54e7f07f5502dc6428644c72850790c5dbc198",
+          "provider": "alchemy_archive",
+          "result_sha256": "2028a8e13c1d45452f8985a61b7ac02be5572ec88bc52de389ca9db4a0b460f3",
+          "retrieved_at": "2026-10-01T12:38:55+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf000000000000000000000000992592e073aa9b98daed79ee05c4af832e1d0abe",
+          "provider": "alchemy_archive",
+          "result_sha256": "eb6f6308bbedb076a5f453402369892ab3b4214e4958dee9b76f16a47060e73d",
+          "retrieved_at": "2026-10-01T12:38:55+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf000000000000000000000000af9b98d2acde5f13eaeaeb0101273cdfa86dcc95",
+          "provider": "alchemy_archive",
+          "result_sha256": "bd38a0e25e00259efc51ac60559f6a7d7b4ee707850fbd20484abe05d9d026f9",
+          "retrieved_at": "2026-10-01T12:38:55+00:00"
+        },
+        {
+          "kind": "rpc",
+          "chain": "ethereum",
+          "block": 26097498,
+          "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+          "fn": "position",
+          "calldata": "0x93c52062d9d2fc090bdbab1804ea960dd6669b62357787e5816f575f14ca4e6d999614bf000000000000000000000000cf0a12cbd8088fc5f84ad431e71787157041cd69",
+          "provider": "alchemy_archive",
+          "result_sha256": "e3ec7fc9db346a05d45471809dd092d9848f310662989f322b9f0d25dfa64fe4",
+          "retrieved_at": "2026-10-01T12:38:56+00:00"
+        }
+      ]
+    },
+    "salt": "57af31217004080e5d3759f0509b2761",
+    "committed_at": "2026-10-01T12:41:59+00:00",
+    "commitment": "f2ff19a2b9dbe8780b0291c0ee8e2726a07f007b84bdaa4211deb04936eeb041"
+  },
+  "realized": {
+    "loss": false,
+    "summary": "The NO-GO rule flagged two concentration breaches. After 90 days, a fixed share position worth 1,000,000 RLUSD at entry was redeemable for 1,006,257.62 RLUSD (+0.6258%). No principal loss in RLUSD was observed. October exit penalties applied to withdrawing depositors.",
+    "evidence_url": "https://etherscan.io/block/26743149",
+    "revealed_on": "2027-01-01",
+    "early": false
+  }
+}

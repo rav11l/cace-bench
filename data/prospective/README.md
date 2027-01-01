@@ -19,7 +19,11 @@ revealed file.
 
 ## P01 at 90 days
 
-The [30 December 2026 outcome and replay](../../results/defi/P01/) show a
-0.6258% gain in RLUSD per vault share. The public rules reproduce NO-GO on
-collateral concentration. P01 remains unscored pending verification of the
-original salted record against the ledger.
+The [original record and outcome](revealed/P01.json) were disclosed on 1 January
+2027. The record matches the 1 October ledger entry. The preregistered verdict
+was **NO-GO**. A holder of a fixed number of shares gained **0.6258%** in RLUSD
+over the 90 days ending on 30 December 2026.
+
+See the [disclosure and liquidity analysis](revealed/P01.md) and the
+[independent on-chain replay](../../results/defi/P01/). P01 remains outside
+the historical score.
