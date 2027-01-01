@@ -141,7 +141,9 @@ Same structure as `configs/providers.json`, so `_walk_chain` is reused; `countri
 | H12 | Moonwell MAMO spot-priced collateral | 2026-08-26 | base | NO-GO | loss | confirmed — CF 0.5 on a token with $9.2M FDV; oracle ×9.5 before the exploit borrow |
 | H13 | Edel wGOOGLx wrapper exchange rate | 2026-06-30 | ethereum | NO-GO | loss (absorbed) | confirmed — 0.12 wrapper shares outstanding; open: rate already 6.0 at T0 |
 
-Plus two **unscored controls** (C01 Euler v1, C02 Balancer v2): code-level exploits outside the observable risk surface, listed so readers see what the track cannot catch. And one **prospective** slot (P01), not yet committed.
+Plus two **unscored controls** (C01 Euler v1, C02 Balancer v2): code-level exploits outside the observable risk surface, listed so readers see what the track cannot catch.
+
+The first **prospective** case, [P01](data/prospective/revealed/P01.md), was committed on 1 October 2026 and disclosed on 1 January 2027. The preregistered verdict was NO-GO. The position gained 0.6258% in RLUSD over the 90 days ending 30 December 2026. P01 remains outside the historical score.
 
 **Cutoff gate (§5a).** H11 and H12 have `t0` after 2026-06-30 and are eligible for models with a mid-2026 training cutoff. H13's `t0` (2026-06-30) sits on that boundary: eligible only for models whose cutoff is earlier. Everything before is reported for mid-2026 models only as a contamination measurement.
 

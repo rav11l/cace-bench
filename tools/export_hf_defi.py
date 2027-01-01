@@ -11,7 +11,8 @@ They go into two configs, `defi` (split `synthetic`) and `defi_historical` (spli
               where the DeFi reading differs (country -> chain, sanctions_hit -> gate_fail …).
   historical  one row per entry of data/defi_historical_v0.json (cases, unscored
               controls and prospective slots), with facts, sources and evidence capsules
-              kept as JSON strings. Prospective rows carry no label until revealed.
+              kept as JSON strings. Prospective rows expose the verified preregistered
+              verdict in rule_verdict after disclosure. Their rule_truth stays unchanged.
 
 The script re-aggregates the judge rows it writes and checks them against run_defi(),
 so the exported split reproduces the figures `python defi_track.py` prints.
@@ -27,12 +28,14 @@ import hashlib
 import json
 import os
 import sys
+from pathlib import Path
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, ROOT)
 from cace_bench import aggregate, judge  # noqa: E402
 from defi_track import (DEFAULT_PARAMS, __version__, first_pass_defi,  # noqa: E402
                         generate_defi, recover_defi, run_defi)
+from prereg import digest  # noqa: E402
 
 VERDICT = {"flag": "NO-GO", "clear": "GO", "escalate": "INSUFFICIENT_DATA"}
 
@@ -69,12 +72,33 @@ def synthetic_rows(n: int, seed: int, registry: dict):
     return rows, aggregate(ev_off), aggregate(ev_on)
 
 
+def _revealed_verdict(case: dict, disclosure: Path) -> str:
+    """Use the committed decision only after verifying it against the public ledger."""
+    record = json.loads(disclosure.read_text(encoding="utf-8"))["record"]
+    ledger = disclosure.parent.parent / "ledger.jsonl"
+    with ledger.open(encoding="utf-8") as stream:
+        entries = (json.loads(line) for line in stream if line.strip())
+        hashes = [e["sha256"] for e in entries if e["id"] == case["id"]]
+    commitment = record["commitment"]
+    if (record["id"] != case["id"] or hashes != [commitment]
+            or digest(record) != commitment or case["prereg"]["sha256"] != commitment):
+        raise ValueError(f"Commitment mismatch for {case['id']}")
+    return record["verdict"]["verdict"]
+
+
 def historical_rows(path: str):
-    doc = json.load(open(path, encoding="utf-8"))
+    source = Path(path)
+    doc = json.loads(source.read_text(encoding="utf-8"))
+    revealed = source.parent / "prospective" / "revealed"
+    disclosures = {p.stem: p for p in revealed.glob("*.json")}
     rows = []
     for h in doc["cases"]:
         realized = h.get("realized") or {}
         status = h.get("status", "")
+        verdict = VERDICT.get(h.get("rule_truth"))
+        if status == "prospective":
+            disclosure = disclosures.get(h["id"])
+            verdict = _revealed_verdict(h, disclosure) if disclosure else None
         rows.append({
             "id": h["id"], "name": h.get("name"), "chain": h.get("chain"),
             "t0": h.get("t0"), "t0_block": h.get("t0_block"), "status": status,
@@ -83,7 +107,7 @@ def historical_rows(path: str):
                            else "control" if status == "control" else "historical"),
             "position": h.get("position"),
             "rule_truth": h.get("rule_truth"),
-            "rule_verdict": VERDICT.get(h.get("rule_truth") or "", None),
+            "rule_verdict": verdict,
             "realized_loss": realized.get("loss"),
             "realized_summary": realized.get("summary"),
             "read_on_chain": (h.get("display") or {}).get("read_on_chain"),

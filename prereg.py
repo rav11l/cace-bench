@@ -8,10 +8,11 @@ change the verdict after the fact without breaking the hash, and the verdict its
 stays private until the horizon has passed. This lets a third party's agent be
 pre-registered without disclosing its output or its client's position.
 
-    # T0: register a verdict (record stays private, commitment goes to the ledger)
-    python prereg.py commit --id P01 --chain ethereum --t0 2026-09-30 --horizon 90 \
-        --model "<model id>" --model-cutoff 2026-06-30 \
-        --verdict verdict.json --facts facts.json --private-dir ~/cace-private
+    # P01 was registered with these parameters. Use a new ID for a new case.
+    python prereg.py commit --id P01 --chain ethereum --t0 2026-10-01 --t0-block 26097498 \
+        --horizon 90 --model rules-baseline-v0.5 --model-cutoff n/a \
+        --verdict ~/cace-private/P01_verdict.json --facts ~/cace-private/P01_facts.json \
+        --private-dir ~/cace-private
 
     # any time: check that a private record still matches its commitment
     python prereg.py verify --record ~/cace-private/P01.json
